@@ -63,3 +63,19 @@ Run `node --test tests/sapo-search.test.cjs` to verify answer routing, privacy h
 > Edit target is the supplied landscape photograph of Saurav pointing toward the Golden Gate Bridge. Produce a precise transparent-sky cutout for compositing with a live web animation. Remove only the blue sky above and through the bridge, including sky between the suspension cables and through both red towers. Set only those sky pixels to actual transparent alpha and retain natural anti-aliased silhouettes. Preserve all non-sky areas as faithfully as possible: the same exact person, face, hair strands, finger and pose, bridge and thin cables, hills, every part of the bay water, the fort and plants. Sky is the only part to edit. Keep the original 16:9 horizontal framing and exact geometry. No crop, reframing, recolor, embellishment, new background, or text.
 
 </details>
+
+### Add a project screenshot or video
+
+Store project media in `dist/assets/projects/` and add a `preview` to the corresponding project in `dist/landing-data.js`. Use the Catering Connect entry as an image example. A video can use the same image as its poster.
+
+```js
+preview: {
+  image: "assets/projects/project-interface.webp",
+  alt: "Describe what the screenshot shows.",
+  video: "assets/projects/project-demo.mp4",
+  captions: "assets/projects/project-demo.vtt",
+  caption: "Add context or identify sample data when applicable.",
+},
+```
+
+Use `stages: ["Input", "Process", "Output"]` in place of media to generate a workflow image. The preview follows the selected project on the Projects page.

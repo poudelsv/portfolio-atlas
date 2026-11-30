@@ -20,6 +20,11 @@ const landingData = {
   projects: [
     {
       title: "Salesforce Catering Connect",
+      preview: {
+        image: "assets/projects/catering-connect.webp",
+        alt: "Example Catering Connect case queue showing each case, the assigned team, and its stage.",
+        caption: "Illustrative Salesforce case queue with sample records.",
+      },
       category: "Delta Air Lines × IBM · Operations systems",
       fields: ["Aviation","Operations","Software","AI"],
       tools: ["Salesforce CRM","Salesforce Flow","Salesforce Sandbox","Agentforce","Excel"],
@@ -38,6 +43,7 @@ const landingData = {
     },
     {
       title: "TechOps Aircraft-on-Ground Risk Command Center",
+      preview: { stages: ["Aircraft and work orders", "Foundry Ontology", "Workshop risk queue"] },
       category: "Palantir Foundry · Aviation maintenance",
       fields: ["Aviation","Data","Operations","AI"],
       tools: ["Palantir Foundry","Foundry Ontology","Workshop","AIP Logic","Ontology Actions"],
@@ -56,6 +62,7 @@ const landingData = {
     },
     {
       title: "SupplySmart",
+      preview: { stages: ["Stock transactions", "SKU demand forecast", "Reorder recommendations"] },
       category: "Healthcare inventory · Forecasting",
       fields: ["Healthcare","Software","Data","Operations","AI"],
       tools: ["React","TypeScript","Vite","C#",".NET","Entity Framework Core","SQL Server","Docker","Python","pandas","scikit-learn","statsmodels"],
@@ -72,6 +79,7 @@ const landingData = {
     },
     {
       title: "PreceptorVerify",
+      preview: { stages: ["State licensing records", "Airflow and dbt checks", "FastAPI review queue"] },
       category: "Healthcare · License verification",
       fields: ["Healthcare","Data","Software","AI"],
       tools: ["Python","FastAPI","PostgreSQL","SQLAlchemy","Apache Airflow","dbt","Great Expectations","AWS Textract","pgvector","LangChain"],
@@ -91,6 +99,7 @@ const landingData = {
     },
     {
       title: "Ohio Risk Assessment System",
+      preview: { stages: ["Assessment form", "Express API", "PostgreSQL record search"] },
       category: "Full-stack software · Assessment workflows",
       fields: ["Software","Data","Operations"],
       tools: ["React","TypeScript","JavaScript","Node.js","Express","PostgreSQL","Sequelize","REST APIs","Git"],
@@ -106,6 +115,7 @@ const landingData = {
     },
     {
       title: "Lytx Fleet Telematics and Station Risk Profile",
+      preview: { stages: ["Lytx safety events", "PostgreSQL normalization", "Station risk profile"] },
       category: "Delta Air Lines · Fleet safety analytics",
       fields: ["Aviation","Data","Operations"],
       tools: ["Python","pandas","REST APIs","SQL","PostgreSQL","Tableau","Power BI","Lytx"],
@@ -123,6 +133,7 @@ const landingData = {
     },
     {
       title: "Vendor Damage Cost Forecasting and Safety Audit Reconciliation",
+      preview: { stages: ["Vendor audits and incidents", "Cost and frequency model", "Damage exposure review"] },
       category: "Delta Air Lines · Operational finance",
       fields: ["Aviation","Finance","Data","Operations"],
       tools: ["Python","SQL","PostgreSQL","Excel","Power BI","Tableau"],
@@ -140,6 +151,7 @@ const landingData = {
     },
     {
       title: "Safety Management, Human Factors & Environmental Risk",
+      preview: { stages: ["Ramp and catering incidents", "Human factors analysis", "Corrective-action priorities"] },
       category: "Aviation · Operational Safety",
       fields: ["Aviation","Data","Operations"],
       tools: ["Python","SQL","Excel","Tableau","Power BI"],
@@ -158,6 +170,7 @@ const landingData = {
     },
     {
       title: "Flight Kitchen Screening & Catering Waste Analysis",
+      preview: { stages: ["Flight kitchen observations", "Screening and waste review", "Catering findings"] },
       category: "Aviation · Catering Operations",
       fields: ["Aviation","Data","Operations"],
       tools: ["Excel","Field auditing","Process mapping"],
@@ -173,6 +186,7 @@ const landingData = {
     },
     {
       title: "Aircraft Door & Catering Truck Safety Animation",
+      preview: { stages: ["Catering truck approach", "Aircraft door handling", "Vehicle back-off"] },
       category: "Aviation · 3D Training",
       fields: ["Aviation","Operations","Simulation"],
       tools: ["3D modeling","Animation","Training design"],
@@ -187,6 +201,7 @@ const landingData = {
     },
     {
       title: "Clinical VR Simulation & Headset Deployment",
+      preview: { stages: ["Unity clinical scenario", "Quest headset testing", "ArborXR deployment"] },
       category: "Healthcare · Simulation",
       fields: ["Healthcare","Software","Simulation"],
       tools: ["Unity","C#","XR Interaction Toolkit","Meta Quest 2","Meta Quest 3","ArborXR"],
@@ -205,6 +220,7 @@ const landingData = {
     },
     {
       title: "Autonomous Fleet Management Database",
+      preview: { stages: ["Open fleet requests", "SQL Server view", "Controlled request closure"] },
       category: "Data · Database Engineering",
       fields: ["Data","Software","Operations"],
       tools: ["SQL Server","T-SQL","Views","Stored procedures","Role-based permissions"],
@@ -220,6 +236,7 @@ const landingData = {
     },
     {
       title: "Spring Boot Product Catalog API",
+      preview: { stages: ["Product request", "Spring Boot API", "MySQL catalog"] },
       category: "Software · University coursework",
       fields: ["Software", "Data"],
       tools: ["Java", "Spring Boot", "MySQL"],
@@ -228,6 +245,7 @@ const landingData = {
     },
     {
       title: "Geospatial Dynamic Pricing & Financial Planning",
+      preview: { stages: ["Market and cost data", "Pricing and demand model", "Margin scenario review"] },
       category: "Finance · Portfolio Implementation",
       fields: ["Finance","AI","Data","Operations"],
       tools: ["Palantir Foundry","Databricks","PySpark","Snowflake","dbt","Excel","Power BI","Tableau","Alteryx"],
@@ -244,6 +262,7 @@ const landingData = {
     },
     {
       title: "AI-Native Development & Cloud Automation",
+      preview: { stages: ["Metrics and audit files", "Cloud processing and checks", "Source-linked outputs"] },
       category: "AI · Portfolio Implementations",
       fields: ["AI","Data","Software"],
       tools: ["Claude Code","OpenAI Codex","Herdr","MCP","BigQuery","Cloud Run","Amazon S3","AWS Lambda","AWS Glue","Amazon Bedrock","GitHub Actions"],
@@ -260,6 +279,7 @@ const landingData = {
     },
     {
       title: "Airport Ramp Safety Data Pipelines",
+      preview: { stages: ["Ramp safety datasets", "AWS Glue and PostgreSQL", "Tableau reporting"] },
       category: "Aviation · Data Engineering",
       fields: ["Aviation","Data","Operations"],
       tools: ["Python","PostgreSQL","AWS Lambda","AWS Glue","Tableau"],
