@@ -53,6 +53,7 @@
     'Looking for a full-time starting May 2027',
     'I graduate May 2027',
     'I am open to relocate anywhere in the US',
+    'I am here to be annoying or helpful...depends on you hehe',
   ];
   const randomDelay = (min, max) => min + Math.random() * (max - min);
   let saved = {};

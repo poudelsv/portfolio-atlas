@@ -3,6 +3,7 @@
 function initExplorer(openProject) {
   const section = document.getElementById('works');
   const relationships = document.getElementById('project-tree');
+  const preview = document.getElementById('project-preview');
   const projects = landingData.projects;
   const fields = [...new Set([...(landingData.fields || []), ...projects.flatMap(project => project.fields || [])])];
   const toolShortNames = {
@@ -72,7 +73,7 @@ function initExplorer(openProject) {
   const treeHeader = node('header', '', 'explorer-tree-header');
   const treeTitle = node('h2', 'Explore project relationships');
   treeTitle.id = 'project-tree-title';
-  const instructions = node('p', 'Select a field or tool to filter. Select a project to open its case study.', 'explorer-tree-caption');
+  const instructions = node('p', 'Select a field or tool to filter. Select a project to view its preview.', 'explorer-tree-caption');
   const treeControls = node('div', '', 'explorer-tree-controls');
   const treeStatus = node('p', '', 'explorer-tree-status');
   treeStatus.setAttribute('role', 'status');
@@ -227,7 +228,17 @@ function initExplorer(openProject) {
       fieldNodes.set(field, diagramButton(groups[0], field, 'field', field, () => setField(selectedField === field ? '' : field), field === selectedField));
     }
     for (const project of diagramProjects) {
-      projectNodes.set(project, diagramButton(groups[1], project.title, 'project', project, () => openProject(project)));
+      projectNodes.set(project, diagramButton(groups[1], project.title, 'project', project, () => {
+        const index = displayedProjects.indexOf(project);
+        if (index >= 0) {
+          showProject(index);
+        } else {
+          selectedTool = '';
+          render(project);
+        }
+        preview.focus({ preventScroll: true });
+        preview.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }));
     }
     for (const tool of tools) {
       toolNodes.set(tool, diagramButton(groups[2], tool, 'tool', tool, () => {
@@ -246,9 +257,129 @@ function initExplorer(openProject) {
     scheduleDraw();
   }
 
+  const compactPreview = matchMedia('(max-width: 42rem)');
+  compactPreview.addEventListener('change', () => {
+    const project = displayedProjects[displayedIndex];
+    if (project?.preview?.stages && !project.preview.image && !project.preview.video) renderPreview(project);
+  });
+
+  function workflowImage(stages) {
+    const canvas = document.createElement('canvas');
+    const compact = compactPreview.matches;
+    const width = compact ? 432 : 1080;
+    const height = compact ? 490 : 310;
+    canvas.width = width * 2;
+    canvas.height = height * 2;
+    const context = canvas.getContext('2d');
+    context.scale(2, 2);
+    const background = context.createLinearGradient(0, 0, width, height);
+    background.addColorStop(0, '#181527');
+    background.addColorStop(1, '#102634');
+    context.fillStyle = background;
+    context.fillRect(0, 0, width, height);
+    context.fillStyle = '#ffffff14';
+    for (let x = 14; x < width; x += 20) {
+      for (let y = 14; y < height; y += 20) context.fillRect(x, y, 1, 1);
+    }
+
+    const labels = ['01', '02', '03'];
+    const colors = ['#c5b3ff', '#97d9ff', '#a6ebd2'];
+    const cardWidth = compact ? 376 : 306;
+    const cardHeight = compact ? 118 : 174;
+    stages.forEach((stage, index) => {
+      const x = compact ? 28 : 42 + index * 345;
+      const y = compact ? 32 + index * 154 : 68;
+      if (index < stages.length - 1) {
+        context.fillStyle = colors[index];
+        context.font = '24px system-ui';
+        context.fillText(compact ? '↓' : '→', compact ? x + cardWidth / 2 - 8 : x + cardWidth + 8,
+          compact ? y + cardHeight + 26 : y + cardHeight / 2 + 8);
+      }
+      context.fillStyle = '#202637';
+      context.beginPath();
+      context.roundRect(x, y, cardWidth, cardHeight, 15);
+      context.fill();
+      context.fillStyle = colors[index];
+      context.font = '600 16px system-ui';
+      context.fillText(labels[index], x + 23, y + 35);
+      context.fillRect(x + 23, y + 50, 24, 2);
+      context.fillStyle = '#f6f3ff';
+      context.font = '600 23px system-ui';
+      let line = '';
+      let baseline = y + 83;
+      for (const word of stage.split(' ')) {
+        const nextLine = line ? line + ' ' + word : word;
+        if (line && context.measureText(nextLine).width > cardWidth - 46) {
+          context.fillText(line, x + 23, baseline);
+          baseline += 27;
+          line = word;
+        } else {
+          line = nextLine;
+        }
+      }
+      context.fillText(line, x + 23, baseline);
+    });
+    return canvas.toDataURL('image/png');
+  }
+
+  function renderPreview(project) {
+    // Pause and release the outgoing media when a visitor changes projects.
+    const outgoing = preview.querySelector('video');
+    if (outgoing) {
+      outgoing.pause();
+      outgoing.removeAttribute('src');
+      outgoing.load();
+    }
+    const media = project?.preview;
+    preview.hidden = !media;
+    preview.replaceChildren();
+    if (!media) return;
+
+    const title = node('h2', 'Project preview');
+    title.id = 'project-preview-title';
+    const name = node('p', project.title, 'explorer-preview-name');
+    const figure = node('figure', '', 'explorer-preview-figure');
+    if (media.video) {
+      const video = node('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.src = media.video;
+      if (media.image) video.poster = media.image;
+      if (media.captions) {
+        const track = node('track');
+        track.kind = 'captions';
+        track.src = media.captions;
+        track.srclang = 'en';
+        track.label = 'English';
+        video.append(track);
+      }
+      video.setAttribute('aria-label', project.title + ' project demo');
+      figure.append(video);
+    } else {
+      const image = node('img');
+      image.src = media.image || workflowImage(media.stages);
+      image.alt = media.alt || (media.image ? project.title + ' interface' : 'Workflow: ' + media.stages.join(' → '));
+      figure.append(image);
+    }
+    const caption = media.caption || (media.video || media.image ? '' : 'Illustrative workflow');
+    if (caption) figure.append(node('figcaption', caption));
+    const actions = node('div', '', 'explorer-preview-actions');
+    actions.append(button('Read case study', 'explorer-case-link', () => openProject(project)), treeLink.cloneNode(true));
+    if (media.image && !media.video) {
+      const fullImage = node('a', 'View full image', 'explorer-tree-link');
+      fullImage.href = media.image;
+      fullImage.target = '_blank';
+      fullImage.rel = 'noopener';
+      actions.append(fullImage);
+    }
+    preview.append(title, name, figure, actions);
+  }
+
   function showProject(index) {
     displayedIndex = index;
     const project = displayedProjects[index];
+    renderPreview(project);
     pager.hidden = displayedProjects.length < 2;
     pickerLabel.hidden = pager.hidden;
     picker.value = String(index);
@@ -284,7 +415,7 @@ function initExplorer(openProject) {
     }
   }
 
-  function render() {
+  function render(preferredProject = displayedProjects[displayedIndex]) {
     diagramProjects = projects.filter(project => !selectedField || (project.fields || []).includes(selectedField));
     displayedProjects = diagramProjects.filter(project => !selectedTool || (project.tools || []).includes(selectedTool));
     for (const [field, control] of filterButtons) control.setAttribute('aria-pressed', String(field === selectedField));
@@ -298,7 +429,7 @@ function initExplorer(openProject) {
       option.value = String(index);
       return option;
     }));
-    showProject(0);
+    showProject(Math.max(0, displayedProjects.indexOf(preferredProject)));
     renderMap();
   }
 
