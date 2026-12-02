@@ -297,6 +297,19 @@ const landingData = {
   ],
   experience: [
     {
+      title: 'Resident Advisor',
+      organization: 'University of Cincinnati Residence Life',
+      logoKey: 'uc',
+      dates: 'Jan. 2026 – Present',
+      location: 'Cincinnati, OH · On-site',
+      description: 'Support residence-hall safety, incident response, and community life.',
+      highlights: [
+        'Serve on call, conduct rounds, and de-escalate noise complaints, resident disputes, safety concerns, and facilities issues.',
+        'Write incident reports that distinguish firsthand observations from statements. Coordinate shift handoffs and follow-up with staff and responders.',
+        'Conduct room checks, report repairs, and connect residents with campus resources and community activities.',
+      ],
+    },
+    {
       title: 'Preceptor Verification & Clinical Analyst',
       organization: 'University of Cincinnati College of Nursing',
       logoKey: 'uc',
@@ -313,19 +326,6 @@ const landingData = {
         'Train student workers on verification procedures and coordinate escalations for discrepancies.',
         'Built PreceptorVerify to organize 50,000+ provider records from 12 state databases in PostgreSQL, with FastAPI and SQLAlchemy for record access.',
         'Scheduled ingestion with Airflow, transformed source records with dbt, and tested data quality with Great Expectations. Explored AI-assisted provider retrieval with LangChain and pgvector.',
-      ],
-    },
-    {
-      title: 'Resident Advisor',
-      organization: 'University of Cincinnati Residence Life',
-      logoKey: 'uc',
-      dates: 'Jan. 2026 – Present',
-      location: 'Cincinnati, OH · On-site',
-      description: 'Support residence-hall safety, incident response, and community life.',
-      highlights: [
-        'Serve on call, conduct rounds, and de-escalate noise complaints, resident disputes, safety concerns, and facilities issues.',
-        'Write incident reports that distinguish firsthand observations from statements. Coordinate shift handoffs and follow-up with staff and responders.',
-        'Conduct room checks, report repairs, and connect residents with campus resources and community activities.',
       ],
     },
     {

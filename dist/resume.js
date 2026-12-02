@@ -64,7 +64,7 @@ function initResume() {
       while (offsets[after] === offsets[first]) after++;
       const span = (offsets[after] ?? totalDays) - offsets[first];
       const interval = Math.min(span / (after - first), speed * 1800);
-      for (let i = first + 1; i < after; i++) displayOffsets[i] += interval * (i - first);
+      for (let i = first + 1; i < after; i++) displayOffsets[i] += Math.floor(interval * (i - first));
       milestonesByDate.push({ first, after });
       first = after;
     }
@@ -127,7 +127,7 @@ function initResume() {
       control.style.setProperty('--career-tick', offsets[first] / totalDays * 100 + '%');
       control.addEventListener('click', () => {
         const index = selection >= first && selection + 1 < after ? selection + 1 : first;
-        seek(offsets[first], index, true);
+        seek(displayOffsets[index], index, true);
       });
       return control;
     });
@@ -298,14 +298,14 @@ function initResume() {
     window.addEventListener('blur', stopScrubbing);
     range.addEventListener('input', () => {
       const offset = Number(range.value);
-      const index = offsets[selection] === offset ? selection : offsets.findLastIndex(start => start <= offset);
+      const index = displayOffsets.findLastIndex(start => start <= offset);
       seek(offset, index);
     });
     range.addEventListener('keydown', event => {
       if (event.key !== 'PageUp' && event.key !== 'PageDown') return;
       event.preventDefault();
       const next = Math.max(0, Math.min(dated.length - 1, selection + (event.key === 'PageUp' ? 1 : -1)));
-      seek(offsets[next], next, true);
+      seek(displayOffsets[next], next, true);
     });
     render(false);
     positionAt(cursor);
