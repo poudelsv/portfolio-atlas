@@ -77,7 +77,12 @@ function openProject(project) {
   }
   if (project.tools?.length) nodes.push(make('h3', 'Tools'), make('p', project.tools.join(' · ')));
   if (project.benchmark) nodes.push(make('h3', 'Evaluation'), make('p', project.benchmark));
-  if (project.url) nodes.push(externalLink('View repository', project.url));
+  if (project.demoUrl || project.url) {
+    const links = make('div', '', 'case-links');
+    if (project.demoUrl) links.append(externalLink('View live demo', project.demoUrl));
+    if (project.url) links.append(externalLink('View repository', project.url));
+    nodes.push(links);
+  }
   openDetails(project.title, nodes);
 }
 

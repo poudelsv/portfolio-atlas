@@ -155,6 +155,7 @@ dialog[open] { animation: panel-in .23s ease both; }
 .case-contributions { padding-inline-start: 1.15rem; }
 .case-contributions li + li { margin-top: .5rem; }
 .case-metrics { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; margin: 1rem 0 1.5rem; }
+.case-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
 .case-metrics > div { display: flex; flex-direction: column-reverse; max-width: 14rem; }
 .case-metrics dd { margin: 0; font-size: 1.9rem; font-weight: 750; line-height: 1.1; }
 .case-metrics dt { color: #dfd7ec; font-size: .92rem; }
