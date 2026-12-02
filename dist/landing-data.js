@@ -66,7 +66,7 @@ const landingData = {
       category: "Healthcare inventory · Forecasting",
       fields: ["Healthcare","Software","Data","Operations","AI"],
       tools: ["React","TypeScript","Vite","C#",".NET","Entity Framework Core","SQL Server","Docker","Postman","GitHub Actions","Python","pandas","scikit-learn","statsmodels"],
-      description: "Built a forecasting page in a team-built healthcare inventory application to help clinic managers see what to reorder and when.",
+      description: "Co-built a healthcare inventory platform with Nate Osterfeld and delivered its forecasting feature, helping clinic managers see what to reorder and when.",
       contributions: [
         "Used live storage API records to project inventory over a configurable horizon and suggest order quantities.",
         "Extended the transaction model to capture item, SKU, organization, event type, and timestamp for item-level forecasting.",
@@ -75,7 +75,7 @@ const landingData = {
       metrics: [],
       benchmark: "Compare mean absolute error by SKU and missed stockouts. For intermittent demand, evaluate shortages alongside excess stock.",
       url: "https://github.com/poudelsv/Supply-Smart",
-      demoUrl: "https://supplysmart-prod.blackgrass-3604f914.eastus2.azurecontainerapps.io",
+      demoUrl: "https://supplysmart-dev.blackgrass-3604f914.eastus2.azurecontainerapps.io",
       aliases: ["Supply Smart"],
     },
     {
@@ -240,8 +240,14 @@ const landingData = {
       preview: { stages: ["Product request", "Spring Boot API", "MySQL catalog"] },
       category: "Software · University coursework",
       fields: ["Software", "Data"],
-      tools: ["Java", "Spring Boot", "MySQL"],
+      tools: ["Java", "Spring Boot", "Spring Data JPA", "MySQL", "Flyway", "Maven", "Postman", "REST APIs"],
       description: "Built a product catalog API with Spring Boot and MySQL as a university application development project.",
+      contributions: [
+        "Built GET, POST, PUT, and DELETE product endpoints with Spring Data JPA and MapStruct DTO mapping.",
+        "Versioned the schema through six Flyway migrations covering users, addresses, profiles, categories, and products.",
+        "Verified the endpoints with Postman tests.",
+      ],
+      url: "https://github.com/poudelsv/lab6-product-crud-api",
       aliases: ["Product Catalog API", "MySQL Product Catalog"],
     },
     {
