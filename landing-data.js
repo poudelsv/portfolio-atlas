@@ -65,7 +65,7 @@ const landingData = {
       preview: { stages: ["Stock transactions", "SKU demand forecast", "Reorder recommendations"] },
       category: "Healthcare inventory · Forecasting",
       fields: ["Healthcare","Software","Data","Operations","AI"],
-      tools: ["React","TypeScript","Vite","C#",".NET","Entity Framework Core","SQL Server","Docker","Python","pandas","scikit-learn","statsmodels"],
+      tools: ["React","TypeScript","Vite","C#",".NET","Entity Framework Core","SQL Server","Docker","Postman","GitHub Actions","Python","pandas","scikit-learn","statsmodels"],
       description: "Built a forecasting page in a team-built healthcare inventory application to help clinic managers see what to reorder and when.",
       contributions: [
         "Used live storage API records to project inventory over a configurable horizon and suggest order quantities.",
@@ -74,7 +74,8 @@ const landingData = {
       ],
       metrics: [],
       benchmark: "Compare mean absolute error by SKU and missed stockouts. For intermittent demand, evaluate shortages alongside excess stock.",
-      url: "https://github.com/nate-osterfeld/Supply-Smart",
+      url: "https://github.com/poudelsv/Supply-Smart",
+      demoUrl: "https://supplysmart-prod.blackgrass-3604f914.eastus2.azurecontainerapps.io",
       aliases: ["Supply Smart"],
     },
     {
