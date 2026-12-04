@@ -18,6 +18,7 @@ const examples = [
   ['What did you do on your first Delta co-op?', /January to May 2025/, '#resume-role-environmental'],
   ['Has Saurav worked with real fleet data?', /I worked with operational Lytx/, 'project=lytx-'],
   ['How has Saurav used data outside aviation?', /Typhon/, '#resume-role-preceptor'],
+  ['Tell me about winter gas risk', /Henry Hub/, 'project=new-york-natural-gas-basis-forecast'],
   ['Do you have experience with snowflakes?', /I used Snowflake/, 'project=geospatial-dynamic-'],
   ['Did you use Snowflake at Delta?', /doesn’t document using Snowflake in that role/, 'project=geospatial-dynamic-'],
   ['Have you used Snowflake in production?', /haven’t documented production use/, 'project=geospatial-dynamic-'],
