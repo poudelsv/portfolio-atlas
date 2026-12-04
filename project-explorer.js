@@ -40,7 +40,7 @@ function initExplorer(openProject) {
   const header = node('header', '', 'explorer-header');
   const treeLink = node('a', 'Explore project relationships', 'explorer-tree-link');
   treeLink.href = '#project-tree';
-  header.append(heading, node('p', 'Explore my work by field, or trace a project to the tools behind it.'), treeLink);
+  header.append(heading, node('p', 'Explore data, software, and forecasting projects by field. Each case study explains what I built and how I evaluated it.'), treeLink);
 
   const filters = node('div', '', 'explorer-filters');
   filters.setAttribute('role', 'group');
@@ -366,12 +366,29 @@ function initExplorer(openProject) {
     if (caption) figure.append(node('figcaption', caption));
     const actions = node('div', '', 'explorer-preview-actions');
     actions.append(button('Read case study', 'explorer-case-link', () => openProject(project)), treeLink.cloneNode(true));
+    function resourceLink(label, href) {
+      const link = node('a', label, 'explorer-tree-link');
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      return link;
+    }
+    if (project.demoUrl) actions.prepend(resourceLink('Open live demo', project.demoUrl));
+    if (project.url) actions.append(resourceLink(project.privateRepo ? 'GitHub (private repository)' : 'GitHub', project.url));
+    if (media.embedDemo && project.demoUrl) {
+      const demo = button('Try demo in preview', 'explorer-case-link', () => {
+        const frame = node('iframe', '', 'explorer-demo-frame');
+        frame.title = project.title + ' live demo';
+        frame.src = project.demoUrl;
+        frame.setAttribute('sandbox', 'allow-scripts');
+        figure.replaceChildren(frame);
+        frame.focus();
+        demo.remove();
+      });
+      actions.prepend(demo);
+    }
     if (media.image && !media.video) {
-      const fullImage = node('a', 'View full image', 'explorer-tree-link');
-      fullImage.href = media.image;
-      fullImage.target = '_blank';
-      fullImage.rel = 'noopener';
-      actions.append(fullImage);
+      actions.append(resourceLink('View full image', media.image));
     }
     preview.append(title, name, figure, actions);
   }

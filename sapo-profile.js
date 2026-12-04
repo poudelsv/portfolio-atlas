@@ -3,7 +3,7 @@ const sapoProfile = [
     id: 'professional-introduction',
     title: 'Professional introduction',
     aliases: ['who is saurav', 'who are you', 'what does saurav do', 'what does he do', 'where does he do', 'what do you do', 'introduce yourself', 'tell me about yourself', 'what is your background', 'what is his name', 'what is your name'],
-    answer: 'I’m Saurav Poudel, an Information Technology senior at the University of Cincinnati. I’ve worked on airline safety analytics, clinical education and virtual reality, and software development. I expect to graduate in May 2027 and am looking for full-time roles in data, software, and applied AI.',
+    answer: 'I’m Saurav Poudel, an Information Technology senior at the University of Cincinnati. I build data pipelines, software, and forecasts for decisions in airline operations, healthcare, and energy markets. I expect to graduate in May 2027 and am looking for full-time roles in data, software, and applied AI.',
     links: [{ label: 'About me', href: './#introduction' }, { label: 'Work history', href: 'resume.html#resume-history' }],
   },
   {
@@ -80,8 +80,8 @@ const sapoProfile = [
     id: 'machine-learning-examples',
     title: 'Machine learning projects',
     aliases: ['what have you done with machine learning', 'your machine learning experience', 'what have you built with machine learning', 'machine learning projects', 'machine learning experience', 'what forecasting models did you use'],
-    answer: 'I built a forecasting benchmark in SupplySmart that compared seasonal naïve, moving-average, exponential-smoothing, and gradient-boosted forecasts. In a PreceptorVerify prototype, I tested provider-matching classifiers and used a regression tree to estimate review time.',
-    links: [{ label: 'SupplySmart forecasting', href: 'projects.html?project=supplysmart#works' }, { label: 'PreceptorVerify', href: 'projects.html?project=preceptorverify#works' }],
+    answer: 'I built a forecasting benchmark in SupplySmart that compared seasonal naïve, moving-average, exponential-smoothing, and gradient-boosted forecasts. In a PreceptorVerify prototype, I tested provider-matching classifiers and used a regression tree to estimate review time. For my New York natural gas capstone, I tested price-spike probabilities on held-out winters and built a dashboard to replay the alerts.',
+    links: [{ label: 'SupplySmart forecasting', href: 'projects.html?project=supplysmart#works' }, { label: 'PreceptorVerify', href: 'projects.html?project=preceptorverify#works' }, { label: 'New York gas forecast', href: 'projects.html?project=new-york-natural-gas-basis-forecast#works' }],
   },
   {
     id: 'delta-first-rotation',

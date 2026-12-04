@@ -80,7 +80,7 @@ function openProject(project) {
   if (project.demoUrl || project.url) {
     const links = make('div', '', 'case-links');
     if (project.demoUrl) links.append(externalLink('View live demo', project.demoUrl));
-    if (project.url) links.append(externalLink('View repository', project.url));
+    if (project.url) links.append(externalLink(project.privateRepo ? 'GitHub (private repository)' : 'View repository', project.url));
     nodes.push(links);
   }
   openDetails(project.title, nodes);

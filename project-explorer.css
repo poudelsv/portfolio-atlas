@@ -347,6 +347,15 @@
   font-size: .9rem;
 }
 
+.explorer-demo-frame {
+  display: block;
+  width: 100%;
+  height: clamp(28rem, 75svh, 52rem);
+  border: 1px solid #858f9c;
+  border-radius: 1rem;
+  background: #fff;
+}
+
 .explorer-preview-actions {
   display: flex;
   flex-wrap: wrap;

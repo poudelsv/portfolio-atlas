@@ -1,5 +1,5 @@
 const landingData = {
-  intro: 'I’m a senior at the University of Cincinnati graduating in May 2027. I build data pipelines, software, and machine learning tools that help people make decisions in airline operations and healthcare.',
+  intro: 'I’m a senior at the University of Cincinnati graduating in May 2027. I build data pipelines, software, and forecasts that help people make decisions in airline operations, healthcare, and energy markets.',
   roles: ['Data Engineering', 'Software', 'Machine Learning & Applied AI'],
   education: {
     school: 'University of Cincinnati',
@@ -40,6 +40,32 @@ const landingData = {
       ],
       benchmark: "Measure the sandbox prototype’s classification and routing accuracy and the share of suggestions reviewers override.",
       aliases: ["Catering Connect"],
+    },
+    {
+      title: "New York Natural Gas Basis Forecast",
+      preview: {
+        stages: ["Prices, weather and storage", "Winter-by-winter forecast tests", "Interactive price and alert replay"],
+        embedDemo: true,
+      },
+      category: "Data Technologies Analytics capstone · Energy markets",
+      fields: ["Finance","Data","Software"],
+      tools: ["Python","pandas","scikit-learn","Jupyter","Plotly","JavaScript"],
+      description: "Tested whether weather and gas storage could warn of unusually high prices in New York relative to the U.S. benchmark, Henry Hub. Built an interactive replay that explains the forecasts and actual outcomes in plain language.",
+      contributions: [
+        "Joined public gas quotes, storage reports, and archived weather forecasts using the information available at each forecast date.",
+        "Used earlier winters to train a baseline and probability models, then tested one- to three-day forecasts on later winters.",
+        "Built a dashboard for comparing the local premium and New York spot price, replaying past quotes, and testing how alert settings change false alarms.",
+      ],
+      metrics: [
+        {value:"201", label:"matched one-day forecasts"},
+        {value:"3", label:"held-out winters in the weather-forecast comparison"},
+        {value:"0 / 5", label:"spike episodes warned in time at the 20% alert setting"},
+      ],
+      benchmark: "In the matched sample, weather forecasts and revisions reduced Brier error from 0.0428 to 0.0415. Early warnings remained weak at the tested alert setting. The El Niño comparison was exploratory, and historical pipeline constraints could not be verified for the backtest.",
+      url: "https://github.com/poudelsv/ny-gas-basis-forecast",
+      privateRepo: true,
+      demoUrl: "https://poudelsv.github.io/ny-gas-basis-forecast/",
+      aliases: ["winter gas risk","New York gas forecasting","natural gas basis","Henry Hub forecast"],
     },
     {
       title: "TechOps Aircraft-on-Ground Risk Command Center",
