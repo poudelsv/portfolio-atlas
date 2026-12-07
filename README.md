@@ -23,7 +23,7 @@ The site runs directly from `dist/`. A modern browser supports the Canvas animat
 | Page or feature | What visitors can do |
 | --- | --- |
 | [About](dist/index.html) | See the rotating Earth, a full-width Golden Gate portrait with an animated sky, and scrolling company and tool logos. |
-| [Résumé](dist/resume.html) | Scrub through a career timeline, browse work history and collaborators, and view or download the PDF résumé. |
+| [Résumé](dist/resume.html) | Scrub through a career timeline, browse work history and collaborators, and choose a field or employer, then preview or download the matching one-page PDF. |
 | [Projects](dist/projects.html) | Filter work by field, browse project cards, and open case studies with tools, contributions, and reported outcomes. An interactive relationship map connects fields, projects, and tools. |
 | [Creative Projects](dist/creative.html) | Explore photography, videography, 3D modeling and animation, and graphic design galleries. Published work links to Behance, and example slides are labeled as sample studies. |
 | sapo and Contact | Ask questions about Saurav’s professional work in the shared dock and follow links to the relevant case study, résumé entry, or gallery. |
@@ -40,7 +40,8 @@ Run `node --test tests/sapo-search.test.cjs` to verify answer routing, privacy h
 | File or directory | What to edit |
 | --- | --- |
 | [`dist/landing-data.js`](dist/landing-data.js) | Introduction, contact details, work history, skills, and case studies. Keep each project’s field and tool tags current so the relationship map reflects the project data. |
-| [`dist/resume.js`](dist/resume.js) | Career timeline and collaborator logo presentation. Replace [the bundled résumé PDF](dist/assets/Saurav-Poudel-Resume.pdf) when updating the downloadable version. |
+| [`dist/resume.js`](dist/resume.js) | Career timeline, collaborator logos, and résumé PDF selector. |
+| [`dist/resume-variants.js`](dist/resume-variants.js) | Role-specific résumé selections and project summaries. Share a preselected résumé with a link such as `resume.html?focus=finance-ai#resume-pdf`. |
 | [`dist/creative.js`](dist/creative.js) and [`dist/behance-works.js`](dist/behance-works.js) | Gallery content, sample frames, toolsets, and published work links. Place local gallery media in [`dist/assets/creative/`](dist/assets/creative/). |
 | [`dist/landing.js`](dist/landing.js) | Chat interface, contact panel, and project case-study dialogs. |
 | [`dist/landing-scene.css`](dist/landing-scene.css) and [`dist/landing-showcase.js`](dist/landing-showcase.js) | Landing photo composition and the company and tool rows. |

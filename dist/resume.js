@@ -402,22 +402,53 @@ function initResume() {
   if (accolades.childElementCount) credentials.append(accolades);
   if (credentials.childElementCount) section.append(credentials);
 
-  const pdfPath = 'assets/Saurav-Poudel-Resume.pdf?v=credentials-391';
   const pdf = element('section', '', 'resume-document');
+  pdf.id = 'resume-pdf';
   const pdfHeader = element('header', '', 'resume-document-header');
   const pdfTitle = element('h3', 'Résumé PDF');
   pdfTitle.id = 'resume-document-title';
   pdf.setAttribute('aria-labelledby', pdfTitle.id);
+
+  const filter = element('div', '', 'resume-document-filter');
+  const label = element('label', 'Field or employer');
+  label.htmlFor = 'resume-focus';
+  const select = element('select');
+  select.id = label.htmlFor;
+  for (const [key, [name]] of Object.entries(resumeVariants.profiles)) {
+    const option = element('option', name);
+    option.value = key;
+    select.append(option);
+  }
+  filter.append(label, select);
+
   const download = element('a', 'Download PDF', 'button');
-  download.href = pdfPath;
-  download.download = 'Saurav-Poudel-Resume.pdf';
-  pdfHeader.append(pdfTitle, download);
+  pdfHeader.append(pdfTitle, filter, download);
   const preview = element('div', '', 'resume-document-preview');
   preview.setAttribute('aria-label', 'Saurav Poudel résumé preview');
   pdf.append(pdfHeader, preview);
-
   section.append(pdf);
-  initResumePdf(preview, pdfPath);
+
+  const updatePreview = initResumePdf(preview);
+  let pdfUrl;
+  function showProfile(key) {
+    const nextUrl = URL.createObjectURL(createResumePdf(resumeVariants.content(key, landingData)));
+    select.value = key;
+    download.href = nextUrl;
+    download.download = 'Saurav-Poudel-Resume' + (key === 'general' ? '' : '-' + key) + '.pdf';
+    updatePreview(nextUrl, resumeVariants.profiles[key][0]);
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = nextUrl;
+  }
+
+  showProfile(resumeVariants.initialProfile(location.search, document.referrer));
+  select.addEventListener('change', () => {
+    showProfile(select.value);
+    const url = new URL(location.href);
+    url.searchParams.delete('company');
+    // Keep an explicit General selection so it overrides any company referral on reload.
+    url.searchParams.set('focus', select.value);
+    history.replaceState(history.state, '', url);
+  });
 
   if (location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     addEventListener('DOMContentLoaded', () => {
