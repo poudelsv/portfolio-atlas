@@ -31,6 +31,13 @@ test('each résumé contains distinct content that fits the single-page generato
     const rows = variants.content(key, data);
     assert.ok(rows.every(row => typeof row.text === 'string' && row.text.trim()), key);
     headlines.add(rows[1].text);
+    const contact = rows.find(row => row.style === 'contact');
+    assert.match(contact.text, /^Open to relocate \| sauravpoudel071@gmail\.com/);
+    assert.doesNotMatch(contact.text, /Cincinnati/);
+    assert.deepEqual(Array.from(rows.filter(row => row.style === 'heading'), row => row.text), [
+      'Technical Skills', 'Experience', 'Projects', 'Education', 'Certifications & Affiliations',
+    ]);
+    assert.ok(rows.some(row => row.style === 'entry' && row.date));
     const pdf = createPdf(rows);
     assert.equal(pdf.type, 'application/pdf');
     assert.match(await pdf.text(), /\/Type \/Pages \/Kids \[3 0 R\] \/Count 1/);

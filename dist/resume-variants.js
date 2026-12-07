@@ -120,37 +120,63 @@ const resumeVariants = (() => {
     const [, headline, experience, selectedProjects, skills] = profiles[key];
     const { education, contact } = data;
     const rows = [];
-    const add = (text, style = 'body') => rows.push({ text, style });
+    const add = (text, style = 'body', detail = {}) => rows.push({ text, style, ...detail });
     add('Saurav Poudel', 'name');
-    add(headline, 'title');
-    add([education.location, contact.email, contact.phone].join(' | '));
-    add([contact.linkedin, data.github].join(' | '));
-    add('EXPERIENCE', 'heading');
+    add(headline, 'headline');
+    const portfolio = 'https://poudelsv.github.io/portfolio-atlas/';
+    const email = 'sauravpoudel071@gmail.com';
+    const contacts = [
+      { text: 'Open to relocate' },
+      { text: email, url: 'mailto:' + email },
+      { text: contact.phone.replace(/^(\d{3})-/, '($1) ') },
+      ...[contact.linkedin, data.github, portfolio].map(url => ({
+        text: url.replace(/^https:\/\//, '').replace(/\/$/, ''), url,
+      })),
+    ];
+    add(contacts.map(item => item.text).join(' | '), 'contact', { contacts });
+    add('Technical Skills', 'heading');
+    const listedSkills = skills.split(', ');
+    const knownLanguages = new Set(data.skills.find(group => group.category === 'Languages').items);
+    const toolNames = new Set([
+      ...data.projects.flatMap(project => project.tools),
+      ...data.skills.flatMap(group => group.items),
+    ]);
+    const groups = { Methods: [], Languages: [], 'Platforms & tools': [] };
+    for (const skill of listedSkills) {
+      const group = knownLanguages.has(skill) ? 'Languages' :
+        toolNames.has(skill) || skill === 'AWS' || skill === 'AWS Bedrock' ? 'Platforms & tools' : 'Methods';
+      groups[group].push(skill);
+    }
+    for (const [label, items] of Object.entries(groups)) {
+      if (items.length) add(items.join(', '), 'skill', { label });
+    }
+    add('Experience', 'heading');
     const jobs = experience.map(([id, ...bullets]) => ({
       job: data.experience.find(item => item.title === roles[id]),
       bullets,
     }));
     jobs.sort((a, b) => data.experience.indexOf(a.job) - data.experience.indexOf(b.job));
     for (const { job, bullets } of jobs) {
-      add(job.title, 'title');
-      add(job.organization + ' | ' + job.dates);
+      const organization = job.organization.replace('University of Cincinnati College of Nursing', 'University of Cincinnati, College of Nursing');
+      const location = job.location.endsWith('Remote') ? 'Remote' : job.location.split(' · ')[0];
+      add(job.title + ' | ' + location, 'entry', { label: organization, date: job.dates });
       for (const index of bullets) add(job.highlights[index], 'bullet');
     }
-    add('PROJECTS', 'heading');
+    add('Projects', 'heading');
     for (const id of selectedProjects) {
       const [title, detail] = projects[id];
-      add(title, 'title');
+      add(title, 'entry');
       add(detail, 'bullet');
     }
-    add('EDUCATION', 'heading');
-    add(education.school + ' | ' + education.degree, 'title');
-    add('Expected ' + education.graduation + ' | GPA ' + education.gpa);
-    add('SKILLS', 'heading');
-    add(skills);
-    if (['ai', 'operations', 'audit-risk', 'general'].includes(key)) {
-      add('CERTIFICATIONS', 'heading');
-      add(key === 'operations' ? data.certifications[1] : data.certifications[0]);
-    }
+    add('Education', 'heading');
+    add(education.degree + ' | ' + education.focus, 'entry', {
+      label: education.school, date: 'Expected ' + education.graduation,
+    });
+    add('GPA ' + education.gpa + ' | ' + data.honors.filter(item =>
+      /Dean.s List|National Co-op Ambassador|UC Global/.test(item)).join(' | '));
+    add('Certifications & Affiliations', 'heading');
+    add(data.certifications[0] + ' | ' + data.certifications[1]);
+    add('Theta Tau Professional Engineering Fraternity, Iota Gamma Chapter');
     return rows;
   }
 
