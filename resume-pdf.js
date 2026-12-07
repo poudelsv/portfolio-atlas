@@ -1,6 +1,6 @@
 'use strict';
 
-function initResumePdf(host, path) {
+function initResumePdf(host) {
   const viewport = document.createElement('div');
   viewport.className = 'resume-document-viewport';
   const canvas = document.createElement('canvas');
@@ -8,84 +8,67 @@ function initResumePdf(host, path) {
   canvas.hidden = true;
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
-  status.textContent = 'Résumé preview';
-  const controls = document.createElement('div');
-  controls.className = 'resume-document-controls';
-  controls.hidden = true;
-
-  function control(label, step) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.addEventListener('click', () => render(pageNumber + step));
-    return button;
-  }
-  const previous = control('Previous page', -1);
-  const next = control('Next page', 1);
-  controls.append(previous, status, next);
   viewport.append(canvas);
-  host.append(controls, viewport);
-  host.setAttribute('aria-busy', 'true');
+  host.append(status, viewport);
 
-  let documentPdf;
-  let pageNumber = 1;
+  let source;
+  let label;
+  let active = false;
+  let loading;
+  let renderTask;
   let renderId = 0;
-  let task;
+  let library;
 
-  async function render(number) {
-    if (!documentPdf || number < 1 || number > documentPdf.numPages) return;
-    pageNumber = number;
-    previous.disabled = pageNumber === 1;
-    next.disabled = pageNumber === documentPdf.numPages;
+  async function render() {
     const id = ++renderId;
-    task?.cancel();
+    renderTask?.cancel();
+    if (loading) void loading.destroy().catch(() => {});
+    canvas.hidden = true;
+    status.textContent = 'Loading ' + label + ' PDF preview…';
+    host.setAttribute('aria-busy', 'true');
     try {
-      const page = await documentPdf.getPage(number);
+      library ??= import('./vendor/pdfjs/pdf.min.mjs');
+      const pdfjs = await library;
+      if (id !== renderId) return;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+      loading = pdfjs.getDocument({url: source, isEvalSupported: false, useSystemFonts: true});
+      const pdf = await loading.promise;
+      const page = await pdf.getPage(1);
       if (id !== renderId) return;
       const base = page.getViewport({scale: 1});
-      const width = Math.min(viewport.clientWidth || base.width, 850);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const layout = page.getViewport({scale: width * ratio / base.width});
+      const scale = (window.devicePixelRatio || 1) >= 2 ? 3 : 2;
+      const layout = page.getViewport({scale});
       const buffer = document.createElement('canvas');
-      buffer.width = Math.ceil(layout.width);
-      buffer.height = Math.ceil(layout.height);
-      task = page.render({canvas: buffer, viewport: layout});
-      await task.promise;
+      buffer.width = Math.ceil(base.width * scale);
+      buffer.height = Math.ceil(base.height * scale);
+      renderTask = page.render({canvas: buffer, viewport: layout});
+      await renderTask.promise;
       if (id !== renderId) return;
       canvas.width = buffer.width;
       canvas.height = buffer.height;
       canvas.getContext('2d').drawImage(buffer, 0, 0);
-      canvas.setAttribute('aria-label', 'Saurav Poudel résumé, page ' + number);
+      canvas.setAttribute('aria-label', 'Saurav Poudel résumé for ' + label);
       canvas.hidden = false;
-      status.textContent = 'Page ' + number + ' of ' + documentPdf.numPages;
-      host.setAttribute('aria-busy', 'false');
-    } catch (error) {
-      if (error?.name !== 'RenderingCancelledException') unavailable();
-    }
-  }
-
-  function unavailable() {
-    status.textContent = 'The preview could not load. Use Download PDF to read the résumé.';
-    controls.hidden = false;
-    previous.hidden = next.hidden = true;
-    host.setAttribute('aria-busy', 'false');
-  }
-
-  async function load() {
-    try {
-      const library = await import('./vendor/pdfjs/pdf.min.mjs');
-      library.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
-      documentPdf = await library.getDocument({url: path, isEvalSupported: false, useSystemFonts: true}).promise;
-      controls.hidden = false;
-      await render(1);
+      status.textContent = 'One-page PDF · ' + label;
     } catch {
-      unavailable();
+      if (id !== renderId) return;
+      status.textContent = 'The preview could not load. Use Download PDF to read the résumé.';
+    } finally {
+      if (id === renderId) host.setAttribute('aria-busy', 'false');
     }
   }
+
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(item => item.isIntersecting)) return;
     observer.disconnect();
-    load();
+    active = true;
+    if (source) render();
   }, {rootMargin: '450px'});
-  observer.observe(viewport);
+  observer.observe(host);
+
+  return (url, name) => {
+    source = url;
+    label = name;
+    if (active) render();
+  };
 }

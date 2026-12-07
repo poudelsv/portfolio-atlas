@@ -467,9 +467,7 @@
 .resume-document-preview { width: min(100%, 53.125rem); margin-inline: auto; }
 .resume-document-viewport { min-height: 2px; height: auto; }
 .resume-document-viewport canvas { display: block; width: 100%; height: auto; }
-.resume-document-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; column-gap: 1rem; }
-.resume-document-controls button { background: transparent; border: 0; padding: .55rem .22rem; }
-.resume-document-controls button:disabled { opacity: .36; cursor: default; }
+.resume-document-preview > p { margin: 0 0 .65rem; text-align: center; }
 
 @media (max-width: 46rem) {
   .credential-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -480,4 +478,41 @@
   .resume-experience { --career-title-size: clamp(1.34rem, 6.35vw, 1.7rem); }
   .career-milestone { font-size: .7rem; }
   .career-detail { grid-template-rows: 1.38rem calc(3.18 * var(--career-title-size)) calc(3.75 * var(--career-org-size)); }
+}
+
+.resume-document-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem .75rem;
+  max-width: 100%;
+}
+
+.resume-document-filter select {
+  appearance: none;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .5rem 2.35rem .5rem .8rem;
+  color: inherit;
+  background: #15151d;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1rem center, right .7rem center;
+  background-size: .3rem .3rem;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: .6rem;
+  font: inherit;
+}
+
+.resume-document-filter select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.resume-document [hidden] { display: none; }
+
+@media (max-width: 46rem) {
+  .resume-document-header h3, .resume-document-filter { flex-basis: 100%; }
 }
