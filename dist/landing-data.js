@@ -214,9 +214,9 @@ const landingData = {
     {
       title: "Aircraft Door & Catering Truck Safety Animation",
       preview: {
-        image: "assets/projects/catering-animation-montage.webp",
-        video: "assets/projects/catering-animation-montage.mp4",
-        caption: "Silent 3D animation montage covering aircraft approach, catering-truck positioning, door handling, and departure.",
+        image: "assets/projects/catering-animation-caption-redacted.webp",
+        video: "assets/projects/catering-animation-caption-redacted.mp4",
+        caption: "Silent 3D animation montage covering aircraft approach, catering-truck positioning, door handling, and departure. On-screen captions are redacted.",
       },
       category: "Aviation · 3D Training",
       fields: ["Aviation","Operations","Simulation"],
