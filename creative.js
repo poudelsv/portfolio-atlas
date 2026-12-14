@@ -26,14 +26,12 @@
     },
     modeling: {
       title: '3D Modeling & Animation',
-      summary: 'Form, lighting, and motion studies in three dimensions.',
-      brief: 'Show the same object at different stages, from its underlying structure to a lit turntable.',
-      process: 'The first frame exposes the construction. The second adds a surface treatment. The last frame turns the model so its silhouette can be compared from multiple viewpoints.',
-      frames: [
-        { title: 'Wireframe', detail: 'The construction grid exposes the volume and proportions.' },
-        { title: 'Surface study', detail: 'Color and lighting help separate the faces of the object.' },
-        { title: 'Turntable', detail: 'A continuous turn shows how the silhouette changes with the view.' },
-      ],
+      summary: 'Delta Air Lines · Aircraft door and catering truck safety animation.',
+      caseTitle: 'Aircraft Door & Catering Truck Safety Animation',
+      brief: 'I created this 3D training aid for Delta Air Lines to show how catering vehicle movement and aircraft door handling fit together.',
+      process: 'I used wide shots to establish the aircraft and truck positions, then closer views to show where the truck platform meets the aircraft. The montage follows the approach, positioning, door handling, and departure.',
+      tools: ['3D modeling', 'Animation', 'Training design'],
+      frames: [],
     },
     design: {
       title: 'Graphic Design',
@@ -47,6 +45,18 @@
       ],
     },
   };
+
+  const deltaAnimation = landingData.projects.find(project => project.title === portfolio.modeling.caseTitle);
+  portfolio.modeling.frames.push({
+    title: 'Watch the 3D montage',
+    type: 'video',
+    media: deltaAnimation.preview.video,
+    poster: deltaAnimation.preview.image,
+    detail: deltaAnimation.preview.caption,
+    authored: true,
+    source: 'projects.html?project=' + sapoSlug(deltaAnimation.title) + '#works',
+    credit: 'Read the project case study',
+  });
 
   for (const [kind, item] of Object.entries(portfolio)) {
     item.frames = [
@@ -85,15 +95,18 @@
   }
 
   function media(kind, frame, index, preview = false) {
-    if (!frame.media || (frame.type === 'video' && preview)) return artwork(kind, index);
-    const node = element(frame.type === 'video' ? 'video' : 'img');
-    node.src = /^(https?:\/\/|assets\/)/.test(frame.media) ? frame.media : 'assets/creative/' + frame.media;
-    if (preview && frame.type === 'image') node.loading = 'lazy';
+    const isVideo = frame.type === 'video' && !preview;
+    const source = frame.type === 'video' && preview ? frame.poster : frame.media;
+    if (!source) return artwork(kind, index);
+    const node = element(isVideo ? 'video' : 'img');
+    node.src = /^(https?:\/\/|assets\/)/.test(source) ? source : 'assets/creative/' + source;
+    if (preview) node.loading = 'lazy';
     node.addEventListener('error', () => node.replaceWith(artwork(kind, index)), {once:true});
     if (node.tagName === 'VIDEO') {
       node.controls = true;
       node.playsInline = true;
       node.preload = 'metadata';
+      if (frame.poster) node.poster = frame.poster;
       node.setAttribute('aria-label', frame.title);
     } else {
       node.alt = preview ? '' : frame.alt;
@@ -109,7 +122,19 @@
     profileLink.href = 'https://www.behance.net/sauravpoudel';
     header.append(profileLink);
     const grid = element('div', '', 'creative-grid');
-    for (const [kind, item] of Object.entries(portfolio)) {
+    const deltaAnimation = landingData.projects.find(project => project.title === portfolio.modeling.caseTitle);
+  portfolio.modeling.frames.push({
+    title: 'Watch the 3D montage',
+    type: 'video',
+    media: deltaAnimation.preview.video,
+    poster: deltaAnimation.preview.image,
+    detail: deltaAnimation.preview.caption,
+    authored: true,
+    source: 'projects.html?project=' + sapoSlug(deltaAnimation.title) + '#works',
+    credit: 'Read the project case study',
+  });
+
+  for (const [kind, item] of Object.entries(portfolio)) {
       const card = element('a', '', 'creative-card');
       card.href = kind + '.html?v=solar-2';
       const tile = element('span', '', 'creative-tile');
@@ -133,7 +158,7 @@
     const back = element('a', 'All creative projects', 'creative-back');
     back.href = 'creative.html?v=solar-2';
     const header = element('header', '', 'creative-header');
-    header.append(element('h2', section.title + ' portfolio', 'sr-only'), element('p', section.summary));
+    header.append(element('h2', section.caseTitle || section.title + ' portfolio', section.caseTitle ? '' : 'sr-only'), element('p', section.caseTitle ? 'Delta Air Lines' : section.summary));
     const viewer = element('section', '', 'creative-viewer');
     viewer.setAttribute('aria-label', section.title + ' slideshow');
     viewer.tabIndex = 0;
@@ -224,13 +249,14 @@
       swipe = null;
     });
 
-    viewer.append(stage, controls, frameIndex);
+    viewer.append(stage);
+    if (section.frames.length > 1) viewer.append(controls, frameIndex);
     const story = element('section', '', 'creative-story');
     const tools = element('ul', '', 'creative-tool-list');
     const toolHeading = element('h2', 'Creative tools');
     toolHeading.id = 'creative-tools';
-    tools.append(...creativeToolsets[medium].map(tool => element('li', tool)));
-    story.append(toolHeading, tools, element('h2', 'Sample study'), element('p', section.brief), element('p', section.process));
+    tools.append(...(section.tools || creativeToolsets[medium]).map(tool => element('li', tool)));
+    story.append(toolHeading, tools, element('h2', section.caseTitle ? 'Case study' : 'Sample study'), element('p', section.brief), element('p', section.process));
     page.append(back, header, viewer, story);
     root.append(page);
     const work = new URLSearchParams(location.search).get('work');
