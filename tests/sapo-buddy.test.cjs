@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
-test('sapo speaks automatically and moves its unprompted message to the 747 when tucked away', () => {
+test('sapo speaks automatically and shows the 747 instruction when tucked away', () => {
   const speech = { textContent: '', offsetWidth: 220, offsetHeight: 64, style: {} };
   const attributes = new Set();
   const main = { querySelectorAll: () => [] };
@@ -34,10 +34,9 @@ test('sapo speaks automatically and moves its unprompted message to the 747 when
   const planeSpeech = { textContent: '', setAttribute() {} };
   const timers = [];
   const document = {
-    querySelector: selector => selector === 'main' ? main : null,
+    querySelector: selector => ({ main, '.dock-row': { before() {} } })[selector] || null,
     documentElement: { clientWidth: 390 },
     body: { append() {} },
-    getElementById: id => id === 'ask-toggle' ? { after() {} } : null,
     createElement: tag => ({ button: plane, span: planeSpeech, div: buddy })[tag],
     createRange: () => ({}),
     addEventListener() {},
@@ -71,7 +70,7 @@ test('sapo speaks automatically and moves its unprompted message to the 747 when
   assert.equal(speech.textContent, '');
   timers.at(-1)();
   assert.equal(speech.textContent, '');
-  assert.equal(planeSpeech.textContent, 'I am here to be annoying or helpful...depends on you hehe');
+  assert.equal(planeSpeech.textContent, 'Press this to bring me out and in');
 
   plane.click();
   assert.equal(plane['aria-expanded'], 'true');
