@@ -300,3 +300,69 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
   .sapo-buddy[data-mood="fallen"] .sapo-buddy-puppet { transform: translateY(27%) rotate(89deg) scale(.40); }
   .sapo-buddy[data-mood="fallen"] .sapo-buddy-spirit { opacity: .65; transform: translateY(15%) scale(.48); }
 }
+
+.sapo-buddy[data-stowed],
+body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .sapo-lamp {
+  visibility: hidden;
+}
+
+.sapo-lamp {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: max(.7rem, env(safe-area-inset-right));
+  bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b89554;
+  border-radius: 50%;
+  background: #1b1723;
+  color: #f6ca78;
+  cursor: pointer;
+}
+
+.sapo-lamp:hover,
+.sapo-lamp:focus-visible {
+  outline: 2px solid #f6ca78;
+  outline-offset: 3px;
+}
+
+.sapo-lamp-icon {
+  position: relative;
+  width: 20px;
+  height: 12px;
+  border-radius: 25% 45% 49% 49%;
+  background: linear-gradient(#ffe0a0, #b57524);
+  box-shadow: 0 8px 0 -3px #d49a42;
+}
+
+.sapo-lamp-icon::before,
+.sapo-lamp-icon::after {
+  content: '';
+  position: absolute;
+}
+
+.sapo-lamp-icon::before {
+  top: -3px;
+  left: -6px;
+  width: 11px;
+  height: 7px;
+  border-bottom: 3px solid #f6ca78;
+  border-radius: 0 0 0 100%;
+  transform: rotate(18deg);
+}
+
+.sapo-lamp-icon::after {
+  top: 1px;
+  right: -6px;
+  width: 8px;
+  height: 7px;
+  border: 2px solid #f6ca78;
+  border-radius: 50%;
+}
+
+.sapo-lamp[aria-expanded="false"] {
+  background: #352341;
+  box-shadow: 0 0 16px #f6ca7855;
+}

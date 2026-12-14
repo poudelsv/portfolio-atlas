@@ -30,6 +30,14 @@
     <span class="sr-only" role="status"></span>`;
   document.body.append(buddy);
 
+  const lamp = document.createElement('button');
+  lamp.type = 'button';
+  lamp.className = 'sapo-lamp';
+  lamp.innerHTML = '<span class="sapo-lamp-icon" aria-hidden="true"></span>';
+  buddy.id = 'sapo-companion';
+  lamp.setAttribute('aria-controls', buddy.id);
+  document.body.append(lamp);
+
   const button = buddy.querySelector('button');
   const mount = buddy.querySelector('.sapo-buddy-mount');
   const puppet = buddy.querySelector('.sapo-buddy-puppet');
@@ -61,6 +69,59 @@
     saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}') || {};
   } catch {
     // The companion still works if session storage is unavailable.
+  }
+
+  let stowed = saved.stowed === true;
+  let lampTransition;
+
+  function reflectLamp() {
+    lamp.setAttribute('aria-expanded', String(!stowed));
+    lamp.title = stowed ? 'Release sapo from the lamp' : 'Put sapo in the lamp';
+    lamp.setAttribute('aria-label', lamp.title);
+    buddy.inert = stowed;
+  }
+
+  function toggleLamp() {
+    stowed = !stowed;
+    lampTransition?.cancel();
+    reflectLamp();
+    if (stowed) {
+      dismissAmbient();
+      clearTimeout(moodTimer);
+      clearSpeech();
+      dismount();
+      attention = null;
+      hovered = false;
+      clicks = 0;
+      lastClick = 0;
+      deadUntil = 0;
+      buddy.dataset.mood = 'rest';
+      describeButton();
+    } else {
+      buddy.removeAttribute('data-stowed');
+      refresh(true);
+    }
+    scheduleAmbient();
+
+    if (!reduced.matches && !buddy.hasAttribute('data-hidden')) {
+      const from = buddy.getBoundingClientRect();
+      const to = lamp.getBoundingClientRect();
+      const lampPose = {
+        translate: `${to.left + to.width / 2 - from.left - from.width / 2}px ${to.top + to.height / 2 - from.top - from.height / 2}px`,
+        scale: '.06',
+        opacity: 0,
+      };
+      const standing = { translate: '0px 0px', scale: '1', opacity: 1 };
+      lampTransition = buddy.animate(stowed ? [standing, lampPose] : [lampPose, standing], {
+        duration: 460,
+        easing: 'cubic-bezier(.45, .05, .3, 1)',
+      });
+      lampTransition.onfinish = () => {
+        if (stowed) buddy.dataset.stowed = '';
+      };
+    } else if (stowed) {
+      buddy.dataset.stowed = '';
+    }
   }
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -274,7 +335,7 @@
 
   function keepRiding(degrees) {
     dismissAmbient();
-    if (reduced.matches || document.hidden || button.matches(':focus-visible') || speech.textContent) return;
+    if (stowed || reduced.matches || document.hidden || button.matches(':focus-visible') || speech.textContent) return;
     rideUntil = performance.now() + rideHold;
     if (!buddy.hasAttribute('data-riding')) buddy.dataset.riding = '';
     if (degrees !== undefined) bank(degrees);
@@ -282,14 +343,14 @@
   }
 
   function updateState() {
-    if (document.hidden || buddy.hasAttribute('data-hidden') || reduced.matches || moveFrame) return;
+    if (stowed || document.hidden || buddy.hasAttribute('data-hidden') || reduced.matches || moveFrame) return;
     lastFrame = 0;
     moveFrame = requestAnimationFrame(walk);
   }
 
   function walk(now) {
     moveFrame = 0;
-    if (document.hidden || buddy.hasAttribute('data-hidden') || reduced.matches) return;
+    if (stowed || document.hidden || buddy.hasAttribute('data-hidden') || reduced.matches) return;
     const elapsed = clamp(now - (lastFrame || now - 16), 2, 36);
     lastFrame = now;
     if (isResting()) return;
@@ -311,6 +372,7 @@
 
   function place() {
     placeFrame = 0;
+    if (stowed) return;
     lastPlan = performance.now();
     if (dirty || lastPlan - lastMeasure > 800) measure();
     if (isResting() && clear(position)) {
@@ -346,7 +408,7 @@
   }
 
   function follow(event) {
-    if (reduced.matches || hovered || event.target.closest?.('.sapo-buddy')) return;
+    if (stowed || reduced.matches || hovered || event.target.closest?.('.sapo-buddy')) return;
     const interest = event.target.closest?.(interestSelector);
     const point = { x: event.clientX, y: event.clientY };
     if (!lastPointer || distance(lastPointer, point) > 4) {
@@ -393,12 +455,12 @@
 
   function scheduleAmbient() {
     clearTimeout(ambientTimer);
-    if (document.hidden) return;
+    if (stowed || document.hidden) return;
     ambientTimer = setTimeout(showAmbient, Math.max(900, ambientAt - Date.now()));
   }
 
   function showAmbient() {
-    if (document.hidden) return;
+    if (stowed || document.hidden) return;
     const busy = isResting() || buddy.dataset.mood !== 'rest' || buddy.hasAttribute('data-riding') ||
       getComputedStyle(buddy).visibility !== 'visible' || document.querySelector('.sapo-invite:not([hidden])');
     if (!busy) {
@@ -460,6 +522,7 @@
   }
 
   function play() {
+    if (stowed) return;
     dismissAmbient();
     if (deadUntil) {
       revive();
@@ -476,6 +539,7 @@
     react();
   }
 
+  lamp.addEventListener('click', toggleLamp);
   button.addEventListener('click', play);
   document.addEventListener('sapo-buddy:wave', event => {
     const source = event.detail?.button ?? event.detail;
@@ -519,15 +583,17 @@
     clearTimeout(ambientTimer);
     try {
       sessionStorage.setItem(storageKey, JSON.stringify({
-        x: position.x / innerWidth, y: position.y / innerHeight, deadUntil, lastReaction, ambientAt, ambientIndex,
+        x: position.x / innerWidth, y: position.y / innerHeight, deadUntil, lastReaction, ambientAt, ambientIndex, stowed,
       }));
     } catch {
       // No state needs to be saved for the page to keep working.
     }
   });
 
-  if (saved.deadUntil > Date.now()) collapse(saved.deadUntil - Date.now());
-  else if (saved.deadUntil && Date.now() - saved.deadUntil < 2200) revive();
+  reflectLamp();
+  if (stowed) buddy.dataset.stowed = '';
+  if (!stowed && saved.deadUntil > Date.now()) collapse(saved.deadUntil - Date.now());
+  else if (!stowed && saved.deadUntil && Date.now() - saved.deadUntil < 2200) revive();
   else describeButton();
   refresh(true);
   scheduleAmbient();
