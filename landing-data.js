@@ -44,7 +44,6 @@ const landingData = {
     {
       title: "New York Natural Gas Basis Forecast",
       preview: {
-        stages: ["Prices, weather and storage", "Winter-by-winter forecast tests", "Interactive price and alert replay"],
         embedDemo: true,
       },
       category: "Data Technologies Analytics capstone · Energy markets",

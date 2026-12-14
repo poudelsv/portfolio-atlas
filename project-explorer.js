@@ -339,6 +339,7 @@ function initExplorer(openProject) {
     title.id = 'project-preview-title';
     const name = node('p', project.title, 'explorer-preview-name');
     const figure = node('figure', '', 'explorer-preview-figure');
+    const embeddedDemo = media.embedDemo && project.demoUrl;
     const separateVideo = media.video && media.slides?.length;
     const videoFigure = separateVideo ? node('figure', '', 'explorer-preview-figure') : figure;
     if (media.video) {
@@ -359,13 +360,20 @@ function initExplorer(openProject) {
       video.setAttribute('aria-label', project.title + ' project demo');
       videoFigure.append(video);
     }
-    if (!media.video || separateVideo) {
+    if (embeddedDemo) {
+      const frame = node('iframe', '', 'explorer-demo-frame');
+      frame.title = project.title + ' interactive dashboard';
+      frame.loading = 'lazy';
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.src = embeddedDemo;
+      figure.append(frame);
+    } else if (!media.video || separateVideo) {
       const image = node('img');
       image.src = media.image || workflowImage(media.stages);
       image.alt = media.alt || (media.image ? project.title + ' interface' : 'Workflow: ' + media.stages.join(' → '));
       figure.append(image);
     }
-    const caption = media.caption || (media.video || media.image ? '' : 'Illustrative workflow');
+    const caption = media.caption || (media.video || media.image || embeddedDemo ? '' : 'Illustrative workflow');
     if (caption) figure.append(node('figcaption', caption));
     const actions = node('div', '', 'explorer-preview-actions');
     actions.append(button('Read case study', 'explorer-case-link', () => openProject(project)), treeLink.cloneNode(true));
@@ -378,18 +386,6 @@ function initExplorer(openProject) {
     }
     if (project.demoUrl) actions.prepend(resourceLink('Open live demo', project.demoUrl));
     if (project.url) actions.append(resourceLink(project.privateRepo ? 'GitHub (private repository)' : 'GitHub', project.url));
-    if (media.embedDemo && project.demoUrl) {
-      const demo = button('Try demo in preview', 'explorer-case-link', () => {
-        const frame = node('iframe', '', 'explorer-demo-frame');
-        frame.title = project.title + ' live demo';
-        frame.src = project.demoUrl;
-        frame.setAttribute('sandbox', 'allow-scripts');
-        figure.replaceChildren(frame);
-        frame.focus();
-        demo.remove();
-      });
-      actions.prepend(demo);
-    }
     if (media.image && (!media.video || separateVideo)) {
       actions.append(resourceLink('View full image', media.image));
     }
@@ -539,7 +535,7 @@ function initExplorer(openProject) {
   const opensTree = () => location.hash === '#' + relationships.id;
   if (index >= 0) {
     showProject(index);
-    if (!opensTree()) openProject(project);
+    if (!opensTree() && location.hash !== '#' + preview.id) openProject(project);
   }
 
   function revealTree() {
