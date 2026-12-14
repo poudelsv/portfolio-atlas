@@ -28,7 +28,7 @@
   const globe = document.querySelector('.globe-stage');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (globe) {
-    const aircraftSrc = 'assets/airbus-a321neo.png';
+    const aircraftSrc = 'assets/airbus-a321neo-sapo.png';
     function aircraftImage(className) {
       const image = document.createElement('img');
       image.className = className;

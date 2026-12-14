@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
-test('sapo speaks automatically and shows the 747 instruction when tucked away', () => {
+test('sapo starts tucked away and can be released or returned to the 747', () => {
   const speech = { textContent: '', offsetWidth: 220, offsetHeight: 64, style: {} };
   const attributes = new Set();
   const main = { querySelectorAll: () => [] };
@@ -58,8 +58,17 @@ test('sapo speaks automatically and shows the 747 instruction when tucked away',
     clearTimeout() {},
   });
 
+  assert.equal(plane['aria-expanded'], 'false');
+  assert.equal(buddy.dataset.stowed, '');
+  assert.equal(buddy.inert, true);
   assert.equal(speech.textContent, '');
   timers[0]();
+  assert.equal(planeSpeech.textContent, 'Press this to bring me out and in');
+
+  plane.click();
+  assert.equal(plane['aria-expanded'], 'true');
+  assert.equal(planeSpeech.textContent, '');
+  timers.at(-1)();
   assert.equal(speech.textContent, 'I am here to be annoying or helpful...depends on you hehe');
   assert.ok(attributes.has('data-speech-placed'));
 

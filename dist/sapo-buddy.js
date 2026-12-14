@@ -76,7 +76,7 @@
     // The companion still works if session storage is unavailable.
   }
 
-  let stowed = saved.stowed === true;
+  let stowed = saved.stowed !== false;
   let planeTransition;
 
   function reflectPlane() {
