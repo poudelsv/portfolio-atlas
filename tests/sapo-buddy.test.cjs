@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
-test('sapo starts tucked away and can be released or returned to the 747', () => {
+test('sapo starts tucked away and can be released or returned to the Airbus', () => {
   const speech = { textContent: '', offsetWidth: 220, offsetHeight: 64, style: {} };
   const attributes = new Set();
   const main = { querySelectorAll: () => [] };

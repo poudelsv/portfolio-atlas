@@ -305,7 +305,8 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
 
 .dock:has(> .sapo-plane) {
   display: grid;
-  grid-template-columns: clamp(2.15rem, 8vw, 4.25rem) minmax(0, auto);
+  --sapo-plane-width: clamp(2.25rem, 8vw, 4.75rem);
+  grid-template-columns: var(--sapo-plane-width) minmax(0, auto);
   column-gap: .3rem;
   align-items: center;
 }
@@ -316,7 +317,7 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
   display: grid;
   place-items: center;
   width: 100%;
-  min-height: calc(var(--dock-height) - .46rem);
+  height: var(--dock-height);
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -327,7 +328,7 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
 .sapo-plane img {
   display: block;
   width: 100%;
-  max-height: 1.6rem;
+  max-height: calc(var(--dock-height) - .45rem);
   object-fit: contain;
 }
 
@@ -337,15 +338,52 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
 .sapo-plane-speech {
   position: absolute;
   z-index: 2;
-  inset-inline-start: 0;
-  bottom: calc(100% + .65rem);
-  max-width: min(16rem, calc(100vw - 2rem));
+  inset-inline-end: calc(100% + .55rem);
+  bottom: calc(var(--dock-height) / 2);
+  transform: translateY(50%);
+  width: max-content;
+  max-width: 12rem;
   padding: .55rem .75rem;
   border-radius: .75rem;
   background: #e5ddff;
   color: #211451;
   font: 750 .9rem/1.2 var(--display, sans-serif);
   pointer-events: none;
+}
+
+/* The arrow points into the aircraft control, even in the compact layout. */
+.sapo-plane-speech::after {
+  position: absolute;
+  inset-inline-start: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: .33rem solid transparent;
+  border-inline-start-color: #e5ddff;
+  content: "";
+}
+
+@media (max-width: 820px) {
+  .dock:has(> .sapo-plane-speech:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr) var(--sapo-plane-width) minmax(0, 1fr);
+  }
+
+  .dock:has(> .sapo-plane-speech:not(:empty)) > .dock-row { grid-column: 1 / -1; grid-row: 3; }
+
+  .dock:has(> .sapo-plane-speech:not(:empty)) > .sapo-plane {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .sapo-plane-speech:not(:empty) {
+    position: relative;
+    inset: auto;
+    transform: none;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    width: auto;
+    max-width: min(100%, 12rem);
+  }
 }
 
 .sapo-plane-speech:empty,
