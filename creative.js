@@ -122,19 +122,7 @@
     profileLink.href = 'https://www.behance.net/sauravpoudel';
     header.append(profileLink);
     const grid = element('div', '', 'creative-grid');
-    const deltaAnimation = landingData.projects.find(project => project.title === portfolio.modeling.caseTitle);
-  portfolio.modeling.frames.push({
-    title: 'Watch the 3D montage',
-    type: 'video',
-    media: deltaAnimation.preview.video,
-    poster: deltaAnimation.preview.image,
-    detail: deltaAnimation.preview.caption,
-    authored: true,
-    source: 'projects.html?project=' + sapoSlug(deltaAnimation.title) + '#works',
-    credit: 'Read the project case study',
-  });
-
-  for (const [kind, item] of Object.entries(portfolio)) {
+    for (const [kind, item] of Object.entries(portfolio)) {
       const card = element('a', '', 'creative-card');
       card.href = kind + '.html?v=solar-2';
       const tile = element('span', '', 'creative-tile');
