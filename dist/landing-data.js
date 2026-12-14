@@ -159,6 +159,32 @@ const landingData = {
       aliases: ["Lytx","Fleet Telematics"],
     },
     {
+      title: "AA Station Risk Profile",
+      category: "Aviation · Public-data analytics",
+      fields: ["Aviation","Data","Operations"],
+      tools: ["Tableau","Tableau Hyper API","Python","pandas"],
+      description: "Built an independent Tableau dashboard comparing five public-record measures across the eight largest American Airlines mainline departure airports. A score of 100 represents the combined eight-airport baseline. Built as a portfolio analysis without airline affiliation.",
+      preview: {
+        image: "assets/projects/aa-station-risk-profile.png",
+        alt: "Tableau overview with event counts, date and hub filters, and charts comparing the composite score and selected factor across eight airports.",
+        caption: "Tableau Public overview. Open the live dashboard to change the date range, focus airport, and measure weights.",
+      },
+      demoUrl: "https://public.tableau.com/app/profile/saurav.poudel5824/viz/AA_Station_Risk_Profile/Overview",
+      contributions: [
+        "Matched American Airlines and American Eagle records in the NTSB aviation database, counted multi-aircraft events once, and assigned events to hubs using coordinates and a nearest-airport fallback.",
+        "Aggregated 12 months of 2024 BTS flight records by origin. Combined the airport and event records in a single fact table and built the Tableau extract with the Hyper API.",
+        "Built adjustable, weighted indices for events, accidents, serious-injury events, damage, and cancellations. Added overview, event detail, and methodology views so readers can inspect the inputs behind each score.",
+        "Documented the main limits. The model uses 2024 mainline departures as an approximation for traffic across the 2008–2026 event window, while the event data also includes American Eagle. Small counts make scores sensitive to single events.",
+      ],
+      metrics: [
+        { value: "8", label: "airports compared" },
+        { value: "144", label: "AA-group event records across all locations" },
+        { value: "134", label: "mainline origin airports in the 2024 traffic data" },
+      ],
+      benchmark: "Rebuilt the BTS totals from the 12 monthly files, independently re-derived hub assignments, and reproduced all eight default Tableau scores in pandas. The dashboard is an exploratory comparison of public records for portfolio use.",
+      aliases: ["American Airlines Station Risk Profile","AA Hub Risk Dashboard"],
+    },
+    {
       title: "Vendor Damage Cost Forecasting and Safety Audit Reconciliation",
       preview: { stages: ["Vendor audits and incidents", "Cost and frequency model", "Damage exposure review"] },
       category: "Delta Air Lines · Operational finance",
