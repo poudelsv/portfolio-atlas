@@ -33,14 +33,14 @@
   const plane = document.createElement('button');
   plane.type = 'button';
   plane.className = 'sapo-plane';
-  plane.innerHTML = '<img src="assets/sapo-747.png" alt="">';
+  plane.innerHTML = '<img src="assets/sapo-747-cutout.png" alt="">';
   const planeSpeech = document.createElement('span');
   planeSpeech.className = 'sapo-plane-speech';
   planeSpeech.setAttribute('role', 'status');
-  const askToggle = document.getElementById('ask-toggle');
+  const dockRow = document.querySelector('.dock-row');
   buddy.id = 'sapo-companion';
   plane.setAttribute('aria-controls', buddy.id);
-  if (askToggle) askToggle.after(plane, planeSpeech);
+  if (dockRow) dockRow.before(plane, planeSpeech);
 
   const button = buddy.querySelector('button');
   const mount = buddy.querySelector('.sapo-buddy-mount');
@@ -463,7 +463,7 @@
 
   function scheduleAmbient() {
     clearTimeout(ambientTimer);
-    if (document.hidden || (stowed && !askToggle)) return;
+    if (document.hidden || (stowed && !dockRow)) return;
     ambientTimer = setTimeout(showAmbient, Math.max(900, ambientAt - Date.now()));
   }
 
@@ -472,7 +472,7 @@
     if (stowed) {
       const occupied = document.querySelector('dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden]), .sapo-invite:not([hidden])');
       if (!occupied) {
-        planeSpeech.textContent = playfulLine;
+        planeSpeech.textContent = 'Press this to bring me out and in';
         planeSpeechTimer = setTimeout(() => { planeSpeech.textContent = ''; }, 4800);
       }
       ambientAt = Date.now() + (occupied ? randomDelay(3000, 5000) : randomDelay(30000, 46000));

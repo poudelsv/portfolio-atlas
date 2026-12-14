@@ -303,10 +303,19 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
 
 .sapo-buddy[data-stowed] { visibility: hidden; }
 
+.dock:has(> .sapo-plane) {
+  display: grid;
+  grid-template-columns: clamp(2.15rem, 8vw, 4.25rem) minmax(0, auto);
+  column-gap: .3rem;
+  align-items: center;
+}
+
+.dock:has(> .sapo-plane) > .ask-panel { grid-column: 1 / -1; }
+
 .sapo-plane {
   display: grid;
   place-items: center;
-  flex: 0 0 clamp(2.25rem, 7vw, 3.6rem);
+  width: 100%;
   min-height: calc(var(--dock-height) - .46rem);
   padding: 0;
   border: 0;
@@ -320,10 +329,9 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
   width: 100%;
   max-height: 1.6rem;
   object-fit: contain;
-  border-radius: .25rem;
 }
 
-.sapo-plane:is(:hover, [aria-expanded="false"]) { background: #090d436e; }
+.sapo-plane:is(:hover, [aria-expanded="false"]) img { filter: drop-shadow(0 0 .28rem #b6cbff); }
 .sapo-plane:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 .sapo-plane-speech {
