@@ -119,3 +119,49 @@ dialog { border: 0; }
 .explorer-facts strong { font-size: clamp(1.45rem, 3.3vw, 2.8rem); line-height: 1.15; font-weight: 750; }
 .explorer-facts span { color: #dfd7ec; font-size: .9rem; }
 #works .explorer-case-link { padding: .45rem .65rem; text-decoration: underline; text-underline-offset: .24em; }
+
+.has-world-aircraft { isolation: isolate; }
+.has-world-aircraft > canvas { position: relative; z-index: 1; }
+.has-world-aircraft > h1 { z-index: 3; }
+
+.world-aircraft,
+.world-aircraft-flyby {
+  pointer-events: none;
+  user-select: none;
+  height: auto;
+}
+
+.world-aircraft {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(4rem, 25cqi, 13rem);
+  filter: drop-shadow(0 .25rem .5rem #08102580);
+}
+
+.world-aircraft-flyby {
+  position: fixed;
+  top: 49%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(56vw, 44rem);
+  view-transition-name: portfolio-aircraft;
+}
+
+::view-transition-group(portfolio-aircraft) {
+  z-index: 3;
+  animation-duration: .68s;
+}
+
+::view-transition-new(portfolio-aircraft) {
+  animation: aircraft-flyby .68s cubic-bezier(.38, .05, .58, 1) both;
+}
+
+@keyframes aircraft-flyby {
+  0% { transform: translate(83vw, 16vh) rotate(12deg) scale(.64); opacity: 0; filter: blur(7px); }
+  23% { opacity: 1; filter: blur(1px); }
+  48% { transform: translate(2vw, 0) rotate(10deg) scale(1.16); opacity: 1; filter: blur(0); }
+  72% { opacity: .92; }
+  100% { transform: translate(-86vw, -21vh) rotate(14deg) scale(.87); opacity: 0; filter: blur(7px); }
+}
