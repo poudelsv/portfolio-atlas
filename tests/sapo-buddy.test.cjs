@@ -4,7 +4,7 @@ const { join } = require('node:path');
 const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
-test('sapo speaks automatically and stays quiet when tucked into the lamp', () => {
+test('sapo speaks automatically and moves its unprompted message to the 747 when tucked away', () => {
   const speech = { textContent: '', offsetWidth: 220, offsetHeight: 64, style: {} };
   const attributes = new Set();
   const main = { querySelectorAll: () => [] };
@@ -27,16 +27,18 @@ test('sapo speaks automatically and stays quiet when tucked into the lamp', () =
     attributes.delete(name);
     if (name === 'data-stowed') delete buddy.dataset.stowed;
   };
-  const lamp = {
+  const plane = {
     setAttribute(name, value) { this[name] = value; },
     addEventListener(name, callback) { this[name] = callback; },
   };
+  const planeSpeech = { textContent: '', setAttribute() {} };
   const timers = [];
   const document = {
     querySelector: selector => selector === 'main' ? main : null,
     documentElement: { clientWidth: 390 },
     body: { append() {} },
-    createElement: tag => tag === 'button' ? lamp : buddy,
+    getElementById: id => id === 'ask-toggle' ? { after() {} } : null,
+    createElement: tag => ({ button: plane, span: planeSpeech, div: buddy })[tag],
     createRange: () => ({}),
     addEventListener() {},
   };
@@ -62,16 +64,18 @@ test('sapo speaks automatically and stays quiet when tucked into the lamp', () =
   assert.equal(speech.textContent, 'I am here to be annoying or helpful...depends on you hehe');
   assert.ok(attributes.has('data-speech-placed'));
 
-  lamp.click();
-  assert.equal(lamp['aria-expanded'], 'false');
+  plane.click();
+  assert.equal(plane['aria-expanded'], 'false');
   assert.equal(buddy.dataset.stowed, '');
   assert.equal(buddy.inert, true);
   assert.equal(speech.textContent, '');
-  timers[0]();
+  timers.at(-1)();
   assert.equal(speech.textContent, '');
+  assert.equal(planeSpeech.textContent, 'I am here to be annoying or helpful...depends on you hehe');
 
-  lamp.click();
-  assert.equal(lamp['aria-expanded'], 'true');
+  plane.click();
+  assert.equal(plane['aria-expanded'], 'true');
   assert.equal(buddy.dataset.stowed, undefined);
   assert.equal(buddy.inert, false);
+  assert.equal(planeSpeech.textContent, '');
 });

@@ -301,68 +301,46 @@ body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .
   .sapo-buddy[data-mood="fallen"] .sapo-buddy-spirit { opacity: .65; transform: translateY(15%) scale(.48); }
 }
 
-.sapo-buddy[data-stowed],
-body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden])) .sapo-lamp {
-  visibility: hidden;
-}
+.sapo-buddy[data-stowed] { visibility: hidden; }
 
-.sapo-lamp {
-  position: fixed;
-  z-index: 4;
-  inset-inline-end: max(.7rem, env(safe-area-inset-right));
-  bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+.sapo-plane {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #b89554;
-  border-radius: 50%;
-  background: #1b1723;
-  color: #f6ca78;
+  flex: 0 0 clamp(2.25rem, 7vw, 3.6rem);
+  min-height: calc(var(--dock-height) - .46rem);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   cursor: pointer;
 }
 
-.sapo-lamp:hover,
-.sapo-lamp:focus-visible {
-  outline: 2px solid #f6ca78;
-  outline-offset: 3px;
+.sapo-plane img {
+  display: block;
+  width: 100%;
+  max-height: 1.6rem;
+  object-fit: contain;
+  border-radius: .25rem;
 }
 
-.sapo-lamp-icon {
-  position: relative;
-  width: 20px;
-  height: 12px;
-  border-radius: 25% 45% 49% 49%;
-  background: linear-gradient(#ffe0a0, #b57524);
-  box-shadow: 0 8px 0 -3px #d49a42;
-}
+.sapo-plane:is(:hover, [aria-expanded="false"]) { background: #090d436e; }
+.sapo-plane:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
-.sapo-lamp-icon::before,
-.sapo-lamp-icon::after {
-  content: '';
+.sapo-plane-speech {
   position: absolute;
+  z-index: 2;
+  inset-inline-start: 0;
+  bottom: calc(100% + .65rem);
+  max-width: min(16rem, calc(100vw - 2rem));
+  padding: .55rem .75rem;
+  border-radius: .75rem;
+  background: #e5ddff;
+  color: #211451;
+  font: 750 .9rem/1.2 var(--display, sans-serif);
+  pointer-events: none;
 }
 
-.sapo-lamp-icon::before {
-  top: -3px;
-  left: -6px;
-  width: 11px;
-  height: 7px;
-  border-bottom: 3px solid #f6ca78;
-  border-radius: 0 0 0 100%;
-  transform: rotate(18deg);
-}
-
-.sapo-lamp-icon::after {
-  top: 1px;
-  right: -6px;
-  width: 8px;
-  height: 7px;
-  border: 2px solid #f6ca78;
-  border-radius: 50%;
-}
-
-.sapo-lamp[aria-expanded="false"] {
-  background: #352341;
-  box-shadow: 0 0 16px #f6ca7855;
+.sapo-plane-speech:empty,
+body:has(dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden]), .sapo-invite:not([hidden])) .sapo-plane-speech {
+  display: none;
 }
