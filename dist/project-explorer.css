@@ -367,3 +367,11 @@
 .explorer-preview-actions .explorer-tree-link {
   margin: 0;
 }
+
+.explorer-preview-supplement {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.explorer-preview-supplement h3 {
+  margin: 0 0 .6rem;
+}

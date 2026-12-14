@@ -92,7 +92,19 @@ const landingData = {
     },
     {
       title: "SupplySmart",
-      preview: { stages: ["Stock transactions", "SKU demand forecast", "Reorder recommendations"] },
+      preview: {
+        image: "assets/projects/supplysmart/interface.png",
+        alt: "SupplySmart dashboard with inventory totals, an upcoming demand warning, expiration risk, consumption trends, and recent activity.",
+        caption: "SupplySmart dashboard from the team presentation.",
+        video: "assets/projects/supplysmart/demo.mp4",
+        slides: [
+          "SupplySmart", "The inventory management problem", "Inventory management is still reactive",
+          "Solution space", "The SupplySmart dashboard", "Demand forecasting",
+          "How SupplySmart works", "From inventory activity to decision intelligence", "Forecast example",
+          "User story and demonstration", "Product demonstration", "Where SupplySmart goes next",
+          "Product roadmap", "Conclusion",
+        ].map((title, index) => ({ title, image: "assets/projects/supplysmart/slide-" + (index + 1) + ".png" })),
+      },
       category: "Healthcare inventory · Forecasting",
       fields: ["Healthcare","Software","Data","Operations","AI"],
       tools: ["React","TypeScript","Vite","C#",".NET","Entity Framework Core","SQL Server","Docker","Postman","GitHub Actions","Python","pandas","scikit-learn","statsmodels"],
