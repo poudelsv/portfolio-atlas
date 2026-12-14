@@ -30,13 +30,17 @@
     <span class="sr-only" role="status"></span>`;
   document.body.append(buddy);
 
-  const lamp = document.createElement('button');
-  lamp.type = 'button';
-  lamp.className = 'sapo-lamp';
-  lamp.innerHTML = '<span class="sapo-lamp-icon" aria-hidden="true"></span>';
+  const plane = document.createElement('button');
+  plane.type = 'button';
+  plane.className = 'sapo-plane';
+  plane.innerHTML = '<img src="assets/sapo-747.png" alt="">';
+  const planeSpeech = document.createElement('span');
+  planeSpeech.className = 'sapo-plane-speech';
+  planeSpeech.setAttribute('role', 'status');
+  const askToggle = document.getElementById('ask-toggle');
   buddy.id = 'sapo-companion';
-  lamp.setAttribute('aria-controls', buddy.id);
-  document.body.append(lamp);
+  plane.setAttribute('aria-controls', buddy.id);
+  if (askToggle) askToggle.after(plane, planeSpeech);
 
   const button = buddy.querySelector('button');
   const mount = buddy.querySelector('.sapo-buddy-mount');
@@ -57,11 +61,12 @@
     { mood: 'wave', line: 'i can make your life easier' },
     { mood: 'flourish', line: 'I’m so versatile I can handle videography, photography, and data engineering—basically anything technical except fixing the office printer.' },
   ];
+  const playfulLine = 'I am here to be annoying or helpful...depends on you hehe';
   const ambientLines = [
     'Looking for a full-time starting May 2027',
     'I graduate May 2027',
     'I am open to relocate anywhere in the US',
-    'I am here to be annoying or helpful...depends on you hehe',
+    playfulLine,
   ];
   const randomDelay = (min, max) => min + Math.random() * (max - min);
   let saved = {};
@@ -72,19 +77,21 @@
   }
 
   let stowed = saved.stowed === true;
-  let lampTransition;
+  let planeTransition;
 
-  function reflectLamp() {
-    lamp.setAttribute('aria-expanded', String(!stowed));
-    lamp.title = stowed ? 'Release sapo from the lamp' : 'Put sapo in the lamp';
-    lamp.setAttribute('aria-label', lamp.title);
+  function reflectPlane() {
+    plane.setAttribute('aria-expanded', String(!stowed));
+    plane.title = stowed ? 'Bring sapo out of the 747' : 'Put sapo in the 747';
+    plane.setAttribute('aria-label', plane.title);
     buddy.inert = stowed;
   }
 
-  function toggleLamp() {
+  function togglePlane() {
     stowed = !stowed;
-    lampTransition?.cancel();
-    reflectLamp();
+    clearTimeout(planeSpeechTimer);
+    planeSpeech.textContent = '';
+    planeTransition?.cancel();
+    reflectPlane();
     if (stowed) {
       dismissAmbient();
       clearTimeout(moodTimer);
@@ -105,18 +112,18 @@
 
     if (!reduced.matches && !buddy.hasAttribute('data-hidden')) {
       const from = buddy.getBoundingClientRect();
-      const to = lamp.getBoundingClientRect();
-      const lampPose = {
+      const to = plane.getBoundingClientRect();
+      const planePose = {
         translate: `${to.left + to.width / 2 - from.left - from.width / 2}px ${to.top + to.height / 2 - from.top - from.height / 2}px`,
         scale: '.06',
         opacity: 0,
       };
       const standing = { translate: '0px 0px', scale: '1', opacity: 1 };
-      lampTransition = buddy.animate(stowed ? [standing, lampPose] : [lampPose, standing], {
+      planeTransition = buddy.animate(stowed ? [standing, planePose] : [planePose, standing], {
         duration: 460,
         easing: 'cubic-bezier(.45, .05, .3, 1)',
       });
-      lampTransition.onfinish = () => {
+      planeTransition.onfinish = () => {
         if (stowed) buddy.dataset.stowed = '';
       };
     } else if (stowed) {
@@ -145,6 +152,7 @@
   let lastPlan = 0;
   let moodTimer;
   let ambientTimer;
+  let planeSpeechTimer;
   let ambientSpeaking = false;
   let ambientIndex = Number.isInteger(saved.ambientIndex) && ambientLines[saved.ambientIndex]
     ? saved.ambientIndex : Math.floor(Math.random() * ambientLines.length);
@@ -455,12 +463,22 @@
 
   function scheduleAmbient() {
     clearTimeout(ambientTimer);
-    if (stowed || document.hidden) return;
+    if (document.hidden || (stowed && !askToggle)) return;
     ambientTimer = setTimeout(showAmbient, Math.max(900, ambientAt - Date.now()));
   }
 
   function showAmbient() {
-    if (stowed || document.hidden) return;
+    if (document.hidden) return;
+    if (stowed) {
+      const occupied = document.querySelector('dialog[open], #ask-panel:not([hidden]), #contact-panel:not([hidden]), .sapo-invite:not([hidden])');
+      if (!occupied) {
+        planeSpeech.textContent = playfulLine;
+        planeSpeechTimer = setTimeout(() => { planeSpeech.textContent = ''; }, 4800);
+      }
+      ambientAt = Date.now() + (occupied ? randomDelay(3000, 5000) : randomDelay(30000, 46000));
+      scheduleAmbient();
+      return;
+    }
     const busy = isResting() || buddy.dataset.mood !== 'rest' || buddy.hasAttribute('data-riding') ||
       getComputedStyle(buddy).visibility !== 'visible' || document.querySelector('.sapo-invite:not([hidden])');
     if (!busy) {
@@ -539,7 +557,7 @@
     react();
   }
 
-  lamp.addEventListener('click', toggleLamp);
+  plane.addEventListener('click', togglePlane);
   button.addEventListener('click', play);
   document.addEventListener('sapo-buddy:wave', event => {
     const source = event.detail?.button ?? event.detail;
@@ -568,6 +586,8 @@
     if (document.hidden) {
       dismount();
       dismissAmbient();
+      clearTimeout(planeSpeechTimer);
+      planeSpeech.textContent = '';
     }
     refresh(true);
     scheduleAmbient();
@@ -590,7 +610,7 @@
     }
   });
 
-  reflectLamp();
+  reflectPlane();
   if (stowed) buddy.dataset.stowed = '';
   if (!stowed && saved.deadUntil > Date.now()) collapse(saved.deadUntil - Date.now());
   else if (!stowed && saved.deadUntil && Date.now() - saved.deadUntil < 2200) revive();
