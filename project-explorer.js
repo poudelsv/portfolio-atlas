@@ -339,6 +339,8 @@ function initExplorer(openProject) {
     title.id = 'project-preview-title';
     const name = node('p', project.title, 'explorer-preview-name');
     const figure = node('figure', '', 'explorer-preview-figure');
+    const separateVideo = media.video && media.slides?.length;
+    const videoFigure = separateVideo ? node('figure', '', 'explorer-preview-figure') : figure;
     if (media.video) {
       const video = node('video');
       video.controls = true;
@@ -355,8 +357,9 @@ function initExplorer(openProject) {
         video.append(track);
       }
       video.setAttribute('aria-label', project.title + ' project demo');
-      figure.append(video);
-    } else {
+      videoFigure.append(video);
+    }
+    if (!media.video || separateVideo) {
       const image = node('img');
       image.src = media.image || workflowImage(media.stages);
       image.alt = media.alt || (media.image ? project.title + ' interface' : 'Workflow: ' + media.stages.join(' → '));
@@ -387,10 +390,40 @@ function initExplorer(openProject) {
       });
       actions.prepend(demo);
     }
-    if (media.image && !media.video) {
+    if (media.image && (!media.video || separateVideo)) {
       actions.append(resourceLink('View full image', media.image));
     }
     preview.append(title, name, figure, actions);
+    if (separateVideo) {
+      const deck = node('section', '', 'explorer-preview-supplement');
+      deck.append(node('h3', 'Team presentation'));
+      const slideFigure = node('figure', '', 'explorer-preview-figure');
+      const slideImage = node('img');
+      const slideCaption = node('figcaption');
+      slideCaption.setAttribute('role', 'status');
+      slideFigure.append(slideImage, slideCaption);
+      const slideControls = node('div', '', 'explorer-preview-actions');
+      let slideIndex = 0;
+      const back = button('Previous slide', 'explorer-case-link', () => showSlide(slideIndex - 1));
+      const forward = button('Next slide', 'explorer-case-link', () => showSlide(slideIndex + 1));
+      const fullSlide = resourceLink('View full slide', '');
+      function showSlide(index) {
+        slideIndex = index;
+        const slide = media.slides[index];
+        slideImage.src = slide.image;
+        slideImage.alt = slide.title;
+        slideCaption.textContent = (index + 1) + ' / ' + media.slides.length + ' · ' + slide.title;
+        fullSlide.href = slide.image;
+        back.disabled = index === 0;
+        forward.disabled = index === media.slides.length - 1;
+      }
+      slideControls.append(back, forward, fullSlide);
+      deck.append(slideFigure, slideControls);
+      showSlide(0);
+      const demo = node('section', '', 'explorer-preview-supplement');
+      demo.append(node('h3', 'Demo video'), videoFigure);
+      preview.append(deck, demo);
+    }
   }
 
   function showProject(index) {
