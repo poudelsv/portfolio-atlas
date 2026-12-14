@@ -33,7 +33,7 @@
   const plane = document.createElement('button');
   plane.type = 'button';
   plane.className = 'sapo-plane';
-  plane.innerHTML = '<img src="assets/sapo-747-cutout.png" alt="">';
+  plane.innerHTML = '<img src="assets/airbus-a321neo-sapo.png" alt="">';
   const planeSpeech = document.createElement('span');
   planeSpeech.className = 'sapo-plane-speech';
   planeSpeech.setAttribute('role', 'status');
@@ -81,7 +81,7 @@
 
   function reflectPlane() {
     plane.setAttribute('aria-expanded', String(!stowed));
-    plane.title = stowed ? 'Bring sapo out of the 747' : 'Put sapo in the 747';
+    plane.title = stowed ? 'Bring sapo out of the Airbus' : 'Put sapo in the Airbus';
     plane.setAttribute('aria-label', plane.title);
     buddy.inert = stowed;
   }
