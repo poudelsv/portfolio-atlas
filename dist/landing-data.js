@@ -69,7 +69,11 @@ const landingData = {
     },
     {
       title: "TechOps Aircraft-on-Ground Risk Command Center",
-      preview: { stages: ["Aircraft and work orders", "Foundry Ontology", "Workshop risk queue"] },
+      preview: {
+        image: "assets/projects/palantir-aog-command-center.png",
+        alt: "TechOps AOG Risk Command Center dashboard showing aircraft availability, a station map, and an average-delay chart.",
+        caption: "Palantir Foundry Workshop prototype showing aircraft availability, station locations, and delay data.",
+      },
       category: "Palantir Foundry · Aviation maintenance",
       fields: ["Aviation","Data","Operations","AI"],
       tools: ["Palantir Foundry","Foundry Ontology","Workshop","AIP Logic","Ontology Actions"],
