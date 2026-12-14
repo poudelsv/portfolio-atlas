@@ -121,7 +121,12 @@ const landingData = {
     },
     {
       title: "PreceptorVerify",
-      preview: { stages: ["State licensing records", "Airflow and dbt checks", "FastAPI review queue"] },
+      preview: {
+        embedDemo: true,
+        externalDemoLinks: true,
+        caption: "Try the public directory by profession and state. Official verification opens on the issuing board’s site.",
+      },
+      demoUrl: "https://poudelsv.github.io/preceptorverify/",
       category: "Healthcare · License verification",
       fields: ["Healthcare","Data","Software","AI"],
       tools: ["Python","FastAPI","PostgreSQL","SQLAlchemy","Apache Airflow","dbt","Great Expectations","AWS Textract","pgvector","LangChain"],

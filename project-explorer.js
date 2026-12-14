@@ -364,7 +364,9 @@ function initExplorer(openProject) {
       const frame = node('iframe', '', 'explorer-demo-frame');
       frame.title = project.title + ' interactive dashboard';
       frame.loading = 'lazy';
-      frame.setAttribute('sandbox', 'allow-scripts');
+      frame.setAttribute('sandbox', media.externalDemoLinks
+        ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
+        : 'allow-scripts');
       frame.src = embeddedDemo;
       figure.append(frame);
     } else if (!media.video || separateVideo) {
